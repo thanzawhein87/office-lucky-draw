@@ -1,4 +1,4 @@
-index-v3.html
+index.html
 100%
 <!DOCTYPE html>
 <html lang="my">
@@ -305,10 +305,10 @@ index-v3.html
           <div class="chips" id="gridFilters">
             <button class="chip active" onclick="setGridFilter('ALL', this)">All (100)</button>
             <button class="chip" onclick="setGridFilter('MY', this)">● ကျွန်ုပ်တင်ထား</button>
-            <button class="chip" onclick="setGridFilter('RISK', this)">≥50% Risk</button>
+            <button class="chip hidden" id="chipRisk" onclick="setGridFilter('RISK', this)">≥50% Risk</button>
             <button class="chip" onclick="setGridFilter('LOCKED', this)">Locked</button>
           </div>
-          <div class="legend">
+          <div class="legend" id="adminLegend">
             <span><i class="dot" style="background:#162447; border:1px solid #475569;"></i> 0</span>
             <span><i class="dot" style="background:rgba(14,165,233,0.55);"></i> 1–49%</span>
             <span><i class="dot" style="background:#eab308;"></i> 50–74%</span>
@@ -325,6 +325,7 @@ index-v3.html
         <div class="card-title">
           <span>📜 ကျွန်ုပ်၏ ခန့်မှန်းချက် & Coupon မှတ်တမ်း (ကိုယ်ပိုင်သီးသန့်)</span>
           <div class="chips">
+            <input id="histSearch" placeholder="Receipt / ဂဏန်း ရှာရန်" style="width:160px; padding:5px 8px; font-size:0.78rem;" oninput="renderHistory()" />
             <select id="histRoundFilter" style="width:auto; padding:5px 8px; font-size:0.78rem;" onchange="renderHistory()">
               <option value="ACTIVE">လက်ရှိ Round</option>
               <option value="ALL">Round အားလုံး</option>
@@ -956,6 +957,12 @@ index-v3.html
       gridFilter = f;
       document.querySelectorAll("#gridFilters .chip").forEach(c => c.classList.remove("active"));
       el.classList.add("active");
+      const isAdminView = currentUser.role === "admin";
+      const chipRisk = document.getElementById("chipRisk");
+      const adminLegend = document.getElementById("adminLegend");
+      if (chipRisk) chipRisk.classList.toggle("hidden", !isAdminView);
+      if (adminLegend) adminLegend.classList.toggle("hidden", !isAdminView);
+      if (!isAdminView && gridFilter === "RISK") gridFilter = "ALL";
       renderGrid();
     }
 
@@ -983,22 +990,35 @@ index-v3.html
     function renderGrid() {
       const grid = document.getElementById("pickGrid");
       const open = isSessionOpen();
+      const isAdmin = currentUser && currentUser.role === "admin";
       let html = "";
       for (let i = 0; i < 100; i++) {
         const num = String(i).padStart(2, "0");
         const st = numStats(num);
         if (gridFilter === "MY" && st.myCount === 0) continue;
-        if (gridFilter === "RISK" && st.pct < 50) continue;
+        if (isAdmin && gridFilter === "RISK" && st.pct < 50) continue;
         if (gridFilter === "LOCKED" && !(st.alarm || !open)) continue;
 
         let cls = "zero";
-        if (st.alarm) cls = "alarm";
-        else if (st.near) cls = "near";
-        else if (st.caution) cls = "caution";
-        else if (st.totalCoupons > 0) cls = "active";
+        let subText = "";
+        if (isAdmin) {
+          if (st.alarm) cls = "alarm";
+          else if (st.near) cls = "near";
+          else if (st.caution) cls = "caution";
+          else if (st.totalCoupons > 0) cls = "active";
+          subText = st.alarm ? `${st.totalCoupons} (LOCK)` : st.totalCoupons.toLocaleString();
+        } else {
+          // Strict Privacy for Employees & Helpers: Hide others' coupon totals & risk colors
+          if (st.myCount > 0) {
+            cls = "active";
+            subText = `My: ${st.myCount}`;
+          } else {
+            cls = "zero";
+            subText = (st.alarm || !open) ? "LOCKED" : "-";
+          }
+        }
 
         const locked = st.alarm || !open;
-        const subText = st.alarm ? `${st.totalCoupons} (LOCK)` : st.totalCoupons.toLocaleString();
         html += `<div class="num-tile ${cls} ${locked ? "locked" : ""}" onclick="openPickModal('${num}')">
           ${st.myCount > 0 ? `<span class="my-mark" title="သင်တင်ထားသည်: ${st.myCount}"></span>` : ""}
           <span class="n">${num}</span>
@@ -1016,11 +1036,20 @@ index-v3.html
       const st = numStats(num);
       const open = isSessionOpen();
       document.getElementById("pmTitle").textContent = `🎯 ဂဏန်း ${num} (${state.activeRound})`;
-      document.getElementById("pmInfo").innerHTML = `
-        <div>လက်ရှိ Round တင်ထားသော Coupon: <b>${st.totalCoupons.toLocaleString()}</b> (${Math.min(100, Math.round(st.pct))}%)</div>
-        <div>ကျန်ရှိသော Limit: <b style="color:var(--gold);">${st.remainingCoupons.toLocaleString()} Coupon</b> (Max ${st.maxCoupons})</div>
-        <div>ပေါက်ပါက ပေးရမည်: <b>${st.estPayout.toLocaleString()}</b></div>
-      `;
+      const isAdmin = currentUser && currentUser.role === "admin";
+      if (isAdmin) {
+        document.getElementById("pmInfo").innerHTML = `
+          <div>လက်ရှိ Round တင်ထားသော Coupon: <b>${st.totalCoupons.toLocaleString()}</b> (${Math.min(100, Math.round(st.pct))}%)</div>
+          <div>ကျန်ရှိသော Limit: <b style="color:var(--gold);">${st.remainingCoupons.toLocaleString()} Coupon</b> (Max ${st.maxCoupons})</div>
+          <div>ပေါက်ပါက ပေးရမည်: <b>${st.estPayout.toLocaleString()}</b></div>
+        `;
+      } else {
+        document.getElementById("pmInfo").innerHTML = `
+          <div>ယခု Round သင်တင်ထားသော Coupon: <b style="color:#34d399;">${st.myCount.toLocaleString()}</b></div>
+          <div>အခြေအနေ: <b>${!open ? "ပိတ်ထားသည် (Cut-off)" : (st.alarm ? "Limit ပြည့်ပြီး (LOCKED)" : "ဖွင့်ထားသည် (တင်နိုင်သည်)")}</b></div>
+          <div>တစ်ကြိမ် အများဆုံး: <b>${Number(state.config.perPickMax || 50)} Coupon</b></div>
+        `;
+      }
 
       document.getElementById("pmAmount").value = 1;
       const submitBtn = document.getElementById("pmSubmitBtn");
@@ -1521,9 +1550,11 @@ Receipt ID: ${receiptId}`);
     // STRICT ROLE-BASED PERSONAL HISTORY
     function renderHistory() {
       const rf = document.getElementById("histRoundFilter").value;
+      const hq = (document.getElementById("histSearch")?.value || "").trim().toLowerCase();
       const myBets = state.bets.filter(b =>
         (b.targetCode === currentUser.code || b.submittedBy === currentUser.code) &&
-        (rf === "ALL" || b.roundId === state.activeRound)
+        (rf === "ALL" || b.roundId === state.activeRound) &&
+        (!hq || `${b.id} ${b.num} ${b.roundId}`.toLowerCase().includes(hq))
       );
       const totalBet = myBets.reduce((s, b) => s + b.amount, 0);
       const myWins = state.drawHistory.reduce((s, d) => {
@@ -1730,4 +1761,4 @@ Receipt ID: ${receiptId}`);
   </script>
 </body>
 </html>
-Displaying index-v3.html.
+Displaying index.html.
