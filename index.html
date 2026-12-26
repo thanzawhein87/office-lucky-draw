@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_final = """<!DOCTYPE html>
 <html lang="my">
 <head>
   <meta charset="UTF-8" />
@@ -140,7 +140,8 @@
       border-radius: 18px; padding: 24px; text-align: center;
     }
     .anim-badge { font-size: 3rem; margin-bottom: 8px; }
-    .thumb { width: 68px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+    .thumb { width: 68px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease; }
+    .thumb:hover { transform: scale(1.06); border-color: var(--gold); }
     .note-box { font-size: 0.8rem; color: var(--text-muted); margin-top: 10px; }
   </style>
 </head>
@@ -360,6 +361,15 @@
           </table>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Image Zoom Modal -->
+  <div id="imgModal" class="modal-backdrop hidden" onclick="closeImageModal()">
+    <div class="modal-card" style="max-width:92vw; width:auto; padding:14px;" onclick="event.stopPropagation()">
+      <div id="imgMeta" style="font-size:0.85rem; color:var(--gold); margin-bottom:8px; font-weight:700;"></div>
+      <img id="imgPreview" src="" alt="Screenshot Preview" style="max-width:86vw; max-height:74vh; border-radius:10px; display:block; margin:0 auto;" />
+      <button class="btn-gold" style="margin-top:12px;" onclick="closeImageModal()">ပိတ်မည်</button>
     </div>
   </div>
 
@@ -738,6 +748,17 @@
       document.getElementById("resultModal").classList.add("hidden");
     }
 
+    function openImageModal(reqCode, qty, userCode, dataUrl) {
+      document.getElementById("imgMeta").textContent = `${userCode} • ${reqCode} • ${qty} Coupon`;
+      document.getElementById("imgPreview").src = dataUrl;
+      document.getElementById("imgModal").classList.remove("hidden");
+    }
+
+    function closeImageModal() {
+      document.getElementById("imgModal").classList.add("hidden");
+      document.getElementById("imgPreview").src = "";
+    }
+
     function addEmployee() {
       const code = document.getElementById("empCode").value.trim();
       const name = document.getElementById("empName").value.trim();
@@ -823,7 +844,7 @@
 
       document.getElementById("myTopupRows").innerHTML = state.topups
         .filter(t => t.userCode === currentUser.code)
-        .map(t => `<tr><td>${t.reqCode}</td><td>${t.qty}</td><td><img class="thumb" src="${t.image}" /></td><td>${t.status}</td></tr>`)
+        .map(t => `<tr><td>${t.reqCode}</td><td>${t.qty}</td><td><img class="thumb" src="${t.image}" title="နှိပ်၍ အကြီးချဲ့ကြည့်ရန်" onclick="openImageModal('${t.reqCode}', ${t.qty}, '${t.userCode}', this.src)" /></td><td>${t.status}</td></tr>`)
         .join("") || `<tr><td colspan="4">မှတ်တမ်း မရှိပါ</td></tr>`;
 
       document.getElementById("profCode").value = currentUser.code;
@@ -851,7 +872,7 @@
           .filter(t => t.status === "PENDING")
           .map(t => `<tr>
             <td>${t.id}</td><td>${t.userCode}</td><td>${t.qty}</td><td>${t.reqCode}</td>
-            <td><img class="thumb" src="${t.image}" /></td>
+            <td><img class="thumb" src="${t.image}" title="နှိပ်၍ အကြီးချဲ့ကြည့်ရန်" onclick="openImageModal('${t.reqCode}', ${t.qty}, '${t.userCode}', this.src)" /></td>
             <td>
               <button class="btn-emerald" onclick="approveTopup('${t.id}', true)">Approve</button>
               <button class="btn-crimson" onclick="approveTopup('${t.id}', false)">Reject</button>
@@ -876,7 +897,7 @@
     Object.assign(window, {
       quickLogin, handleLogin, logout, switchTab, selectNum,
       submitPrediction, submitTopup, approveTopup, changePassword,
-      saveAdminConfig, drawWinner, openResultModal, closeResultModal,
+      saveAdminConfig, drawWinner, openResultModal, closeResultModal, openImageModal, closeImageModal,
       addEmployee, resetEmpPass, seedDemoData, resetAllTestData
     });
 
@@ -890,3 +911,9 @@
   </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_final)
+
+print("Generated fresh index.html, bytes:", len(html_final))
