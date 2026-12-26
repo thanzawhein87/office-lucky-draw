@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>နှစ်သစ်ကူး ဝန်ထမ်း Coupon ခန့်မှန်းပွဲ (00–99) — Real-Time Firestore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-navy: #0b132b;
+      --bg-panel: #132043;
+      --bg-card: #192954;
+      --bg-input: #0e1833;
+      --gold: #f5b700;
+      --gold-soft: rgba(245, 183, 0, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --crimson: #ef4444;
+      --crimson-soft: rgba(239, 68, 68, 0.16);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.2);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Myanmar", "Padauk", system-ui, sans-serif;
+      background: radial-gradient(circle at top right, #1b2f63, var(--bg-navy) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 20px 16px 64px; }
+
+    /* Header */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 16px 20px; border-radius: var(--radius);
+      background: rgba(19, 32, 67, 0.9); border: 1px solid var(--border);
+      backdrop-filter: blur(8px); margin-bottom: 18px;
+    }
+    .brand h1 { margin: 0; font-size: 1.2rem; color: var(--gold); }
+    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--text-muted); }
+
+    .status-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      border: 1px solid var(--border); background: var(--bg-input);
+    }
+    .pill.open { color: #34d399; border-color: rgba(52, 211, 153, 0.45); background: var(--emerald-soft); }
+    .pill.locked { color: #f87171; border-color: rgba(248, 113, 113, 0.45); background: var(--crimson-soft); }
+    .pill.sync { color: var(--gold); border-color: rgba(245, 183, 0, 0.45); background: var(--gold-soft); }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
+    }
+    .card-title { margin: 0 0 12px; font-size: 1rem; color: var(--gold); font-weight: 700; }
+
+    button, input, select, textarea { font-family: inherit; font-size: 0.92rem; }
+    button {
+      cursor: pointer; border: none; border-radius: 10px; padding: 9px 14px;
+      font-weight: 700; transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-gold { background: var(--gold); color: #111827; }
+    .btn-emerald { background: var(--emerald); color: #052e16; }
+    .btn-crimson { background: var(--crimson); color: #fff; }
+    .btn-ghost { background: var(--bg-input); color: var(--text); border: 1px solid var(--border); }
+
+    input, select, textarea {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      background: var(--bg-input); color: var(--text); border: 1px solid var(--border);
+    }
+    label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 4px; }
+
+    /* Login */
+    .login-box { max-width: 460px; margin: 48px auto; }
+    .demo-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+
+    /* Nav Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn { background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border); }
+    .tab-btn.active { background: var(--gold); color: #0b132b; border-color: var(--gold); }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .stat .k { font-size: 0.78rem; color: var(--text-muted); }
+    .stat .v { font-size: 1.35rem; font-weight: 800; color: var(--gold); margin-top: 4px; }
+
+    /* 00-99 Grid */
+    .grid-100 { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px; }
+    @media (max-width: 760px) { .grid-100 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+    .num-tile {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 4px; text-align: center; cursor: pointer; transition: 0.14s ease;
+    }
+    .num-tile:hover:not(.locked) { border-color: var(--gold); transform: translateY(-1px); }
+    .num-tile.selected { border-color: var(--emerald); background: var(--emerald-soft); }
+    .num-tile.alarm { border-color: var(--crimson); background: var(--crimson-soft); }
+    .num-tile.locked {
+      opacity: 0.32; filter: grayscale(0.85); cursor: not-allowed;
+      background: #0c1224; border-style: dashed;
+    }
+    .num-tile .n { font-size: 1rem; font-weight: 800; display: block; }
+    .num-tile .sub { font-size: 0.68rem; color: var(--text-muted); display: block; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--gold); background: rgba(14, 24, 51, 0.7); }
+
+    .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .row-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .alarm-banner {
+      background: var(--crimson-soft); border: 1px solid var(--crimson);
+      color: #fecaca; padding: 12px 14px; border-radius: 12px; margin-bottom: 14px;
+      font-weight: 700; display: none;
+    }
+    .hidden { display: none !important; }
+
+    /* Win / Lose Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82);
+      display: flex; align-items: center; justify-content: center; z-index: 999; padding: 16px;
+    }
+    .modal-card {
+      max-width: 440px; width: 100%; background: var(--bg-panel); border: 2px solid var(--gold);
+      border-radius: 18px; padding: 24px; text-align: center;
+    }
+    .anim-badge { font-size: 3rem; margin-bottom: 8px; }
+    .thumb { width: 68px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+    .note-box { font-size: 0.8rem; color: var(--text-muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="brand">
+        <h1>🧧 နှစ်သစ်ကူး Coupon ခန့်မှန်းပွဲ (00–99)</h1>
+        <p id="sessionInfo">မနက် 12:00 PM (11:30 AM ပိတ်) • ညနေ 4:30 PM (4:00 PM ပိတ်)</p>
+      </div>
+      <div class="status-group">
+        <span id="clockPill" class="pill">--:--:--</span>
+        <span id="sessionPill" class="pill open">ဖွင့်ထားသည်</span>
+        <span id="cloudPill" class="pill sync">Connecting...</span>
+        <button id="logoutBtn" class="btn-ghost hidden" onclick="logout()">ထွက်ရန်</button>
+      </div>
+    </div>
+
+    <!-- Login View -->
+    <div id="loginView" class="card login-box">
+      <h2 class="card-title">🔐 အကောင့်ဝင်ရန် (Code & Password)</h2>
+      <div style="margin-bottom:10px;">
+        <label>Employee Code / Admin ID</label>
+        <input id="loginCode" placeholder="ဥပမာ - admin, EMP-001, EMP-002" />
+      </div>
+      <div style="margin-bottom:12px;">
+        <label>Password</label>
+        <input id="loginPass" type="password" placeholder="Password ရိုက်ထည့်ပါ" />
+      </div>
+      <button class="btn-gold" style="width:100%;" onclick="handleLogin()">ဝင်ရောက်မည်</button>
+
+      <div style="margin-top:14px; font-size:0.8rem; color:var(--text-muted);">
+        စမ်းသပ်ရန် Quick Demo Login:
+        <div class="demo-btns">
+          <button class="btn-ghost" onclick="quickLogin('admin','admin123')">Admin</button>
+          <button class="btn-ghost" onclick="quickLogin('EMP-002','1234')">Helper</button>
+          <button class="btn-ghost" onclick="quickLogin('EMP-001','1234')">Employee</button>
+        </div>
+      </div>
+      <div id="syncErrorNote" class="note-box"></div>
+    </div>
+
+    <!-- App View -->
+    <div id="appView" class="hidden">
+      <div id="alarmBanner" class="alarm-banner"></div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">လက်ရှိ အကောင့်</div><div id="statUser" class="v">-</div></div>
+        <div class="stat"><div class="k">လက်ကျန် Coupon</div><div id="statCoupon" class="v">0</div></div>
+        <div class="stat"><div class="k">Multiplier (အဆ)</div><div id="statMult" class="v">80x</div></div>
+        <div class="stat"><div class="k">နောက်ဆုံး ပေါက်ဂဏန်း</div><div id="statWin" class="v">--</div></div>
+      </div>
+
+      <div id="tabsBar" class="tabs"></div>
+
+      <!-- TAB 1: PICK -->
+      <div id="tab-pick" class="card">
+        <h3 class="card-title">🎯 ဂဏန်းရွေးချယ်ရန် (00–99)</h3>
+        <div class="row-3" style="margin-bottom:12px;">
+          <div>
+            <label>ရွေးထားသော ဂဏန်း</label>
+            <input id="pickNumber" readonly value="--" />
+          </div>
+          <div id="helperTargetWrap" class="hidden">
+            <label>ကူတင်ပေးမည့် ဝန်ထမ်း (Helper Mode)</label>
+            <select id="helperTargetSelect"></select>
+          </div>
+          <div>
+            <label>ထည့်မည့် Coupon ပမာဏ</label>
+            <input id="pickAmount" type="number" min="1" value="1" />
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <button id="submitPickBtn" class="btn-emerald" onclick="submitPrediction()">ခန့်မှန်းချက် တင်မည်</button>
+          <button class="btn-ghost" onclick="openResultModal(true)">🎉 Win Animation စမ်းကြည့်ရန်</button>
+          <button class="btn-ghost" onclick="openResultModal(false)">😢 Lose Animation စမ်းကြည့်ရန်</button>
+        </div>
+        <div id="pickGrid" class="grid-100"></div>
+      </div>
+
+      <!-- TAB 2: TOP-UP -->
+      <div id="tab-topup" class="card hidden">
+        <h3 class="card-title">🎟️ Coupon တောင်းခံရန် (Screenshot & Code မဖြစ်မနေ)</h3>
+        <div class="row-3" style="margin-bottom:10px;">
+          <div>
+            <label>တောင်းခံသည့် Coupon ပမာဏ</label>
+            <input id="topupQty" type="number" min="1" value="10" />
+          </div>
+          <div>
+            <label>Coupon Request Code *</label>
+            <input id="topupCode" placeholder="ဥပမာ - REQ-2026-01" />
+          </div>
+          <div>
+            <label>Screenshot ပုံ *</label>
+            <input id="topupFile" type="file" accept="image/*" />
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>မှတ်ချက် / မေးမြန်းလိုသော ဂဏန်း</label>
+          <input id="topupNote" placeholder="ဥပမာ - 88 ဂဏန်းအတွက် Coupon ထပ်လိုပါသည်" />
+        </div>
+        <button class="btn-gold" onclick="submitTopup()">တောင်းခံစာ ပို့မည်</button>
+
+        <h4 style="margin:18px 0 8px; color:var(--gold);">ကျွန်ုပ်၏ တောင်းခံမှု မှတ်တမ်း</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>ပမာဏ</th><th>ပုံ</th><th>အခြေအနေ</th></tr></thead>
+            <tbody id="myTopupRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: PROFILE & PASSWORD -->
+      <div id="tab-profile" class="card hidden">
+        <h3 class="card-title">👤 ကိုယ်ပိုင် အချက်အလက် & Password ပြောင်းရန်</h3>
+        <div class="row-2" style="margin-bottom:12px;">
+          <div><label>Employee Code</label><input id="profCode" disabled /></div>
+          <div><label>အမည်</label><input id="profName" disabled /></div>
+          <div><label>Password အသစ်</label><input id="newPass" type="password" placeholder="Password အသစ်ရိုက်ပါ" /></div>
+        </div>
+        <button class="btn-emerald" onclick="changePassword()">Password ပြောင်းမည်</button>
+
+        <h4 style="margin:18px 0 8px; color:var(--gold);">ကျွန်ုပ်၏ ခန့်မှန်းချက်များ</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Session</th><th>ဂဏန်း</th><th>Coupon</th><th>တင်သူ</th></tr></thead>
+            <tbody id="myBetRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: ADMIN PANEL -->
+      <div id="tab-admin" class="card hidden">
+        <h3 class="card-title">⚙️ Admin ထိန်းချုပ်ခန်း</h3>
+        <div class="row-3" style="margin-bottom:12px;">
+          <div>
+            <label>Multiplier (အဆ)</label>
+            <input id="cfgMult" type="number" min="1" value="80" />
+          </div>
+          <div>
+            <label>ဂဏန်းတစ်ခု၏ Max Payout Limit</label>
+            <input id="cfgLimit" type="number" min="100" value="5000" />
+          </div>
+          <div>
+            <label>Helper Commission %</label>
+            <input id="cfgComm" type="number" min="0" max="50" value="5" />
+          </div>
+        </div>
+        <div class="row-3" style="margin-bottom:12px;">
+          <div>
+            <label>Session Override</label>
+            <select id="cfgOverride">
+              <option value="AUTO">AUTO (11:30 AM / 4:00 PM ပိတ်)</option>
+              <option value="FORCE_OPEN">FORCE OPEN (စမ်းသပ်ရန် ဖွင့်ထားမည်)</option>
+              <option value="FORCE_LOCK">FORCE LOCK (ပိတ်ထားမည်)</option>
+            </select>
+          </div>
+          <div>
+            <label>ပေါက်ဂဏန်း ထည့်ရန် (00–99)</label>
+            <input id="cfgWinNum" maxlength="2" placeholder="ဥပမာ - 27" />
+          </div>
+          <div style="display:flex; align-items:flex-end; gap:8px;">
+            <button class="btn-gold" onclick="saveAdminConfig()">သိမ်းမည်</button>
+            <button class="btn-emerald" onclick="drawWinner()">ပေါက်ဂဏန်း ကြေညာမည်</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+          <button class="btn-ghost" onclick="seedDemoData()">Load Demo Employees</button>
+          <button class="btn-crimson" onclick="resetAllTestData()">Reset All Test Data</button>
+        </div>
+
+        <h4 style="color:var(--gold);">🎟️ Pending Coupon Top-Up Requests</h4>
+        <div class="table-wrap" style="margin-bottom:18px;">
+          <table>
+            <thead><tr><th>Code</th><th>ဝန်ထမ်း</th><th>ပမာဏ</th><th>Req Code</th><th>ပုံ</th><th>လုပ်ဆောင်ချက်</th></tr></thead>
+            <tbody id="adminTopupRows"></tbody>
+          </table>
+        </div>
+
+        <h4 style="color:var(--gold);">👥 ဝန်ထမ်း စီမံခန့်ခွဲရန်</h4>
+        <div class="row-3" style="margin-bottom:10px;">
+          <div><label>Emp Code</label><input id="empCode" placeholder="EMP-003" /></div>
+          <div><label>အမည်</label><input id="empName" placeholder="မအေးအေး" /></div>
+          <div><label>Password</label><input id="empPass" value="1234" /></div>
+        </div>
+        <div class="row-3" style="margin-bottom:10px;">
+          <div><label>Role</label><select id="empRole"><option value="employee">employee</option><option value="helper">helper</option></select></div>
+          <div><label>Coupon</label><input id="empCoupon" type="number" value="25" /></div>
+          <div style="display:flex; align-items:flex-end;"><button class="btn-emerald" onclick="addEmployee()">ဝန်ထမ်း ထည့်မည်</button></div>
+        </div>
+        <div class="table-wrap" style="margin-bottom:18px;">
+          <table>
+            <thead><tr><th>Code</th><th>အမည်</th><th>Role</th><th>Coupon</th><th>Reset</th></tr></thead>
+            <tbody id="adminEmpRows"></tbody>
+          </table>
+        </div>
+
+        <h4 style="color:var(--gold);">📜 Audit Log (Password ပြောင်းမှု အပါအဝင်)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>အချိန်</th><th>User</th><th>လုပ်ဆောင်ချက်</th></tr></thead>
+            <tbody id="auditRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 5: REPORT -->
+      <div id="tab-report" class="card hidden">
+        <h3 class="card-title">📊 Leaderboard & Winner Report</h3>
+        <div id="winnerSummary" style="margin-bottom:12px;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rank</th><th>Code</th><th>အမည်</th><th>စုစုပေါင်း Coupon</th><th>ခန့်မှန်းမှု</th></tr></thead>
+            <tbody id="leaderboardRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win / Lose Modal -->
+  <div id="resultModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div id="resIcon" class="anim-badge">🎉</div>
+      <h2 id="resTitle" style="margin:0 0 8px;"></h2>
+      <p id="resBody" style="color:var(--text-muted);"></p>
+      <button class="btn-gold" onclick="closeResultModal()">ပိတ်မည်</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCn68Fwf28kEFZ8EjYY-emrBgEYuKmeh9M",
+      authDomain: "gen-lang-client-0026720055.firebaseapp.com",
+      projectId: "gen-lang-client-0026720055",
+      storageBucket: "gen-lang-client-0026720055.firebasestorage.app",
+      messagingSenderId: "450366728092",
+      appId: "1:450366728092:web:e889660b49aeccbbe88a59"
+    };
+
+    const STORAGE_KEY = "mm_lucky_draw_v1";
+    const DEFAULT_STATE = {
+      config: { multiplier: 80, maxPayoutLimit: 5000, commissionPct: 5, override: "AUTO", winningNumber: "" },
+      users: [
+        { code: "admin", name: "Admin / သူဌေး", pass: "admin123", role: "admin", coupons: 99999 },
+        { code: "EMP-001", name: "ကိုအောင်အောင်", pass: "1234", role: "employee", coupons: 30 },
+        { code: "EMP-002", name: "မသီတာ (Helper)", pass: "1234", role: "helper", coupons: 40 }
+      ],
+      bets: [],
+      topups: [],
+      audit: [{ time: new Date().toLocaleString(), user: "SYSTEM", action: "App initialized" }]
+    };
+
+    let state = loadLocalState();
+    let currentUser = null;
+    let selectedNum = null;
+    let cloudDocRef = null;
+    let cloudReady = false;
+    let lastWinningAnnounced = "";
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    async function initCloud() {
+      const pill = document.getElementById("cloudPill");
+      const errNote = document.getElementById("syncErrorNote");
+      try {
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        cloudDocRef = doc(db, "office_lucky_draw", "state_v1");
+
+        const snap = await getDoc(cloudDocRef);
+        if (!snap.exists()) {
+          await setDoc(cloudDocRef, DEFAULT_STATE);
+        }
+
+        onSnapshot(cloudDocRef, (docSnap) => {
+          if (!docSnap.exists()) return;
+          const prevWin = state.config?.winningNumber || "";
+          state = { ...structuredClone(DEFAULT_STATE), ...docSnap.data() };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          cloudReady = true;
+          pill.textContent = "Firestore Live";
+          pill.className = "pill open";
+          errNote.textContent = "";
+
+          if (currentUser) {
+            const fresh = state.users.find(u => u.code === currentUser.code);
+            if (fresh) currentUser = fresh;
+            renderAll();
+            const nowWin = state.config.winningNumber || "";
+            if (nowWin && nowWin !== prevWin && nowWin !== lastWinningAnnounced) {
+              lastWinningAnnounced = nowWin;
+              const myHits = state.bets.filter(b => b.num === nowWin && b.targetCode === currentUser.code);
+              openResultModal(myHits.length > 0, nowWin, myHits);
+            }
+          }
+        }, (err) => {
+          cloudReady = false;
+          pill.textContent = "Rules / Local Fallback";
+          pill.className = "pill locked";
+          errNote.textContent = `Firestore Sync Note: ${err.message} (Firestore Security Rules တွင် office_lucky_draw ခွင့်ပြုချက် စစ်ပါ)`;
+        });
+      } catch (err) {
+        cloudReady = false;
+        pill.textContent = "Local Fallback";
+        pill.className = "pill locked";
+        errNote.textContent = `Firebase Init Note: ${err.message}`;
+      }
+    }
+
+    async function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      if (cloudDocRef && cloudReady) {
+        try {
+          await setDoc(cloudDocRef, state);
+        } catch (err) {
+          document.getElementById("syncErrorNote").textContent = `Save Note: ${err.message}`;
+        }
+      }
+    }
+
+    function logAudit(user, action) {
+      state.audit.unshift({ time: new Date().toLocaleTimeString(), user, action });
+      state.audit = state.audit.slice(0, 120);
+    }
+
+    function getCurrentSession() {
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      return mins < 12 * 60 + 15 ? "MORNING (12:00 PM)" : "EVENING (4:30 PM)";
+    }
+
+    function isSessionOpen() {
+      const ov = state.config.override;
+      if (ov === "FORCE_OPEN") return true;
+      if (ov === "FORCE_LOCK") return false;
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const morningClosed = mins >= 11 * 60 + 30 && mins < 12 * 60 + 15;
+      const eveningClosed = mins >= 16 * 60 && mins < 16 * 60 + 45;
+      return !(morningClosed || eveningClosed);
+    }
+
+    function quickLogin(code, pass) {
+      document.getElementById("loginCode").value = code;
+      document.getElementById("loginPass").value = pass;
+      handleLogin();
+    }
+
+    function handleLogin() {
+      const code = document.getElementById("loginCode").value.trim();
+      const pass = document.getElementById("loginPass").value;
+      const user = state.users.find(u => u.code.toLowerCase() === code.toLowerCase() && u.pass === pass);
+      if (!user) return alert("Code သို့မဟုတ် Password မှားယွင်းနေပါသည်။");
+      currentUser = user;
+      logAudit(user.code, `Logged in (${user.role})`);
+      saveState();
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
+      buildTabs();
+      switchTab("pick");
+    }
+
+    function logout() {
+      if (currentUser) logAudit(currentUser.code, "Logged out");
+      currentUser = null;
+      saveState();
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+    }
+
+    function buildTabs() {
+      const tabs = [
+        { id: "pick", label: "🎯 ဂဏန်းရွေးရန်" },
+        { id: "topup", label: "🎟️ Coupon တောင်းရန်" },
+        { id: "profile", label: "👤 ကိုယ်ပိုင် & Password" },
+        { id: "report", label: "📊 Report" }
+      ];
+      if (currentUser.role === "admin") tabs.push({ id: "admin", label: "⚙️ Admin Panel" });
+      document.getElementById("tabsBar").innerHTML = tabs
+        .map(t => `<button class="tab-btn" id="tabbtn-${t.id}" onclick="switchTab('${t.id}')">${t.label}</button>`)
+        .join("");
+    }
+
+    function switchTab(id) {
+      ["pick", "topup", "profile", "admin", "report"].forEach(k => {
+        document.getElementById(`tab-${k}`).classList.toggle("hidden", k !== id);
+        const btn = document.getElementById(`tabbtn-${k}`);
+        if (btn) btn.classList.toggle("active", k === id);
+      });
+      renderAll();
+    }
+
+    function numStats(numStr) {
+      const totalCoupons = state.bets.filter(b => b.num === numStr).reduce((s, b) => s + b.amount, 0);
+      const estPayout = totalCoupons * Number(state.config.multiplier || 80);
+      const alarm = estPayout > Number(state.config.maxPayoutLimit || 5000);
+      return { totalCoupons, estPayout, alarm };
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("pickGrid");
+      const open = isSessionOpen();
+      let html = "";
+      for (let i = 0; i < 100; i++) {
+        const num = String(i).padStart(2, "0");
+        const { estPayout, alarm } = numStats(num);
+        const locked = alarm || !open;
+        const cls = ["num-tile", selectedNum === num ? "selected" : "", alarm ? "alarm" : "", locked ? "locked" : ""].join(" ");
+        html += `<div class="${cls}" onclick="selectNum('${num}', ${locked})">
+          <span class="n">${num}</span>
+          <span class="sub">${alarm ? "LOCKED" : estPayout.toLocaleString()}</span>
+        </div>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function selectNum(num, locked) {
+      if (locked) return;
+      selectedNum = num;
+      document.getElementById("pickNumber").value = num;
+      renderGrid();
+    }
+
+    function submitPrediction() {
+      if (!isSessionOpen()) return alert("ခန့်မှန်းချိန် ပိတ်ထားပါသည်။");
+      if (!selectedNum) return alert("00–99 ထဲမှ ဂဏန်းတစ်ခု ရွေးပါ။");
+      const amt = parseInt(document.getElementById("pickAmount").value, 10);
+      if (!amt || amt < 1) return alert("Coupon ပမာဏ မှန်ကန်စွာ ထည့်ပါ။");
+
+      const targetCode = currentUser.role === "helper" ? document.getElementById("helperTargetSelect").value : currentUser.code;
+      const targetUser = state.users.find(u => u.code === targetCode);
+      if (!targetUser) return;
+
+      const payer = currentUser.role === "helper" ? currentUser : targetUser;
+      if (payer.coupons < amt) return alert("Coupon လက်ကျန် မလုံလောက်ပါ။");
+
+      const currentStat = numStats(selectedNum);
+      const nextPayout = (currentStat.totalCoupons + amt) * Number(state.config.multiplier || 80);
+      if (nextPayout > Number(state.config.maxPayoutLimit || 5000)) {
+        return alert("ဤဂဏန်းသည် သတ်မှတ်ထားသော Payout Limit ကျော်လွန်သွားပါသဖြင့် ပိတ်ထားပါသည်။");
+      }
+
+      payer.coupons -= amt;
+      let commission = 0;
+      if (currentUser.role === "helper") {
+        commission = Math.floor((amt * Number(state.config.commissionPct || 0)) / 100);
+        currentUser.coupons += commission;
+      }
+
+      state.bets.push({
+        session: getCurrentSession(),
+        num: selectedNum,
+        amount: amt,
+        targetCode: targetUser.code,
+        submittedBy: currentUser.code,
+        commission
+      });
+      logAudit(currentUser.code, `Bet ${amt} on ${selectedNum} for ${targetUser.code}` + (commission ? ` (+${commission} comm)` : ""));
+      saveState();
+      alert(`တင်ပြီးပါပြီ! ${commission ? `Helper Commission +${commission} Coupon ရရှိပါသည်။` : ""}`);
+    }
+
+    function compressImageDataUrl(file, maxW = 640, quality = 0.65) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitTopup() {
+      const qty = parseInt(document.getElementById("topupQty").value, 10);
+      const code = document.getElementById("topupCode").value.trim();
+      const note = document.getElementById("topupNote").value.trim();
+      const file = document.getElementById("topupFile").files[0];
+
+      if (!qty || qty < 1 || !code || !file) {
+        return alert("Coupon ပမာဏ၊ Request Code နှင့် Screenshot ပုံကို မဖြစ်မနေ ထည့်ပါ။");
+      }
+
+      const compressedImage = await compressImageDataUrl(file);
+      state.topups.unshift({
+        id: "TOP-" + Date.now().toString().slice(-5),
+        userCode: currentUser.code,
+        qty,
+        reqCode: code,
+        note,
+        image: compressedImage,
+        status: "PENDING"
+      });
+      logAudit(currentUser.code, `Requested ${qty} coupons (${code})`);
+      saveState();
+      document.getElementById("topupCode").value = "";
+      document.getElementById("topupNote").value = "";
+      document.getElementById("topupFile").value = "";
+      alert("တောင်းခံစာ ပို့ပြီးပါပြီ။");
+    }
+
+    function approveTopup(id, approve) {
+      const item = state.topups.find(t => t.id === id);
+      if (!item || item.status !== "PENDING") return;
+      item.status = approve ? "APPROVED" : "REJECTED";
+      if (approve) {
+        const u = state.users.find(x => x.code === item.userCode);
+        if (u) u.coupons += item.qty;
+      }
+      logAudit(currentUser.code, `${item.status} topup ${item.id} (${item.userCode})`);
+      saveState();
+    }
+
+    function changePassword() {
+      const np = document.getElementById("newPass").value.trim();
+      if (np.length < 4) return alert("Password အနည်းဆုံး 4 လုံး ထည့်ပါ။");
+      const u = state.users.find(x => x.code === currentUser.code);
+      u.pass = np;
+      currentUser.pass = np;
+      document.getElementById("newPass").value = "";
+      logAudit(u.code, "Changed own password");
+      saveState();
+      alert("Password ပြောင်းပြီးပါပြီ (Admin Audit Log တွင် မှတ်တမ်းတင်ပြီး)။");
+    }
+
+    function saveAdminConfig() {
+      state.config.multiplier = Number(document.getElementById("cfgMult").value || 80);
+      state.config.maxPayoutLimit = Number(document.getElementById("cfgLimit").value || 5000);
+      state.config.commissionPct = Number(document.getElementById("cfgComm").value || 5);
+      state.config.override = document.getElementById("cfgOverride").value;
+      logAudit(currentUser.code, "Updated Admin config");
+      saveState();
+      alert("Config သိမ်းပြီးပါပြီ။");
+    }
+
+    function drawWinner() {
+      const raw = document.getElementById("cfgWinNum").value.trim();
+      const num = raw.padStart(2, "0");
+      if (!/^\d{2}$/.test(num)) return alert("00–99 ဂဏန်း ထည့်ပါ။");
+      state.config.winningNumber = num;
+      lastWinningAnnounced = num;
+
+      const winners = state.bets.filter(b => b.num === num);
+      winners.forEach(w => {
+        const u = state.users.find(x => x.code === w.targetCode);
+        if (u) u.coupons += w.amount * state.config.multiplier;
+      });
+      logAudit(currentUser.code, `Drew winning number ${num} (${winners.length} hits)`);
+      saveState();
+
+      const myHits = winners.filter(w => w.targetCode === currentUser.code);
+      openResultModal(myHits.length > 0, num, myHits);
+    }
+
+    function openResultModal(won, num = state.config.winningNumber || "27", hits = []) {
+      const totalPrize = hits.reduce((s, h) => s + h.amount * state.config.multiplier, 0);
+      document.getElementById("resIcon").textContent = won ? "🎊🏆" : "🌧️💔";
+      document.getElementById("resTitle").textContent = won ? `ကံထူးပါပြီ! (${num})` : `ဒီတစ်ကြိမ် ကံမထူးပါ (${num})`;
+      document.getElementById("resBody").textContent = won
+        ? `သင်ခန့်မှန်းထားသော ဂဏန်း ${num} ပေါက်သဖြင့် ${totalPrize.toLocaleString()} Coupon ဆုရရှိပါသည်။`
+        : `နောက်တစ်ကြိမ် ထပ်မံကံစမ်းကြည့်ပါ။ လက်ကျန် Coupon ဖြင့် ဆက်လက်ကစားနိုင်ပါသည်။`;
+      document.getElementById("resultModal").classList.remove("hidden");
+    }
+
+    function closeResultModal() {
+      document.getElementById("resultModal").classList.add("hidden");
+    }
+
+    function addEmployee() {
+      const code = document.getElementById("empCode").value.trim();
+      const name = document.getElementById("empName").value.trim();
+      const pass = document.getElementById("empPass").value.trim() || "1234";
+      const role = document.getElementById("empRole").value;
+      const coupons = Number(document.getElementById("empCoupon").value || 20);
+      if (!code || !name) return alert("Code နှင့် အမည် ထည့်ပါ။");
+      if (state.users.some(u => u.code === code)) return alert("ဤ Code ရှိပြီးသား ဖြစ်ပါသည်။");
+      state.users.push({ code, name, pass, role, coupons });
+      logAudit(currentUser.code, `Added employee ${code} (${name})`);
+      saveState();
+    }
+
+    function resetEmpPass(code) {
+      const u = state.users.find(x => x.code === code);
+      if (!u) return;
+      u.pass = "1234";
+      logAudit(currentUser.code, `Reset password for ${code}`);
+      saveState();
+    }
+
+    function seedDemoData() {
+      const extras = [
+        { code: "EMP-003", name: "ကိုကျော်ကျော်", pass: "1234", role: "employee", coupons: 25 },
+        { code: "EMP-004", name: "မစုစု", pass: "1234", role: "employee", coupons: 20 },
+        { code: "EMP-005", name: "ကိုဇော်ဇော် (Helper)", pass: "1234", role: "helper", coupons: 35 }
+      ];
+      extras.forEach(e => {
+        if (!state.users.some(u => u.code === e.code)) state.users.push(e);
+      });
+      logAudit(currentUser.code, "Loaded demo employees");
+      saveState();
+    }
+
+    function resetAllTestData() {
+      if (!confirm("စမ်းသပ်ထားသော Bets, Topups, Audit Log များ အားလုံးကို ရှင်းထုတ်မည်လား?")) return;
+      state.bets = [];
+      state.topups = [];
+      state.config.winningNumber = "";
+      lastWinningAnnounced = "";
+      state.audit = [{ time: new Date().toLocaleString(), user: currentUser.code, action: "Reset all test data" }];
+      saveState();
+    }
+
+    function renderAll() {
+      const now = new Date();
+      document.getElementById("clockPill").textContent = now.toLocaleTimeString();
+      const open = isSessionOpen();
+      const sPill = document.getElementById("sessionPill");
+      sPill.textContent = open ? `${getCurrentSession()} • ဖွင့်ထားသည်` : "ပိတ်ထားသည် (Cut-off)";
+      sPill.className = `pill ${open ? "open" : "locked"}`;
+
+      if (!currentUser) return;
+      document.getElementById("statUser").textContent = `${currentUser.code} (${currentUser.role})`;
+      document.getElementById("statCoupon").textContent = Number(currentUser.coupons).toLocaleString();
+      document.getElementById("statMult").textContent = `${state.config.multiplier}x`;
+      document.getElementById("statWin").textContent = state.config.winningNumber || "--";
+
+      const alarms = [];
+      for (let i = 0; i < 100; i++) {
+        const n = String(i).padStart(2, "0");
+        if (numStats(n).alarm) alarms.push(n);
+      }
+      const banner = document.getElementById("alarmBanner");
+      if (alarms.length && currentUser.role === "admin") {
+        banner.style.display = "block";
+        banner.textContent = `🚨 ALARM: သတ်မှတ် Payout Limit ကျော်လွန်၍ ပိတ်ထားသော ဂဏန်းများ — ${alarms.join(", ")}`;
+      } else {
+        banner.style.display = "none";
+      }
+
+      const hWrap = document.getElementById("helperTargetWrap");
+      hWrap.classList.toggle("hidden", currentUser.role !== "helper");
+      if (currentUser.role === "helper") {
+        const sel = document.getElementById("helperTargetSelect");
+        sel.innerHTML = state.users
+          .filter(u => u.role === "employee")
+          .map(u => `<option value="${u.code}">${u.code} - ${u.name}</option>`)
+          .join("");
+      }
+
+      renderGrid();
+
+      document.getElementById("myTopupRows").innerHTML = state.topups
+        .filter(t => t.userCode === currentUser.code)
+        .map(t => `<tr><td>${t.reqCode}</td><td>${t.qty}</td><td><img class="thumb" src="${t.image}" /></td><td>${t.status}</td></tr>`)
+        .join("") || `<tr><td colspan="4">မှတ်တမ်း မရှိပါ</td></tr>`;
+
+      document.getElementById("profCode").value = currentUser.code;
+      document.getElementById("profName").value = currentUser.name;
+      document.getElementById("myBetRows").innerHTML = state.bets
+        .filter(b => b.targetCode === currentUser.code || b.submittedBy === currentUser.code)
+        .map(b => `<tr><td>${b.session}</td><td>${b.num}</td><td>${b.amount}</td><td>${b.submittedBy}</td></tr>`)
+        .join("") || `<tr><td colspan="4">ခန့်မှန်းချက် မရှိပါ</td></tr>`;
+
+      const ranked = [...state.users].filter(u => u.role !== "admin").sort((a, b) => b.coupons - a.coupons);
+      document.getElementById("leaderboardRows").innerHTML = ranked
+        .map((u, idx) => {
+          const cnt = state.bets.filter(b => b.targetCode === u.code).length;
+          return `<tr><td>#${idx + 1}</td><td>${u.code}</td><td>${u.name}</td><td>${u.coupons.toLocaleString()}</td><td>${cnt}</td></tr>`;
+        })
+        .join("");
+
+      if (currentUser.role === "admin") {
+        document.getElementById("cfgMult").value = state.config.multiplier;
+        document.getElementById("cfgLimit").value = state.config.maxPayoutLimit;
+        document.getElementById("cfgComm").value = state.config.commissionPct;
+        document.getElementById("cfgOverride").value = state.config.override;
+
+        document.getElementById("adminTopupRows").innerHTML = state.topups
+          .filter(t => t.status === "PENDING")
+          .map(t => `<tr>
+            <td>${t.id}</td><td>${t.userCode}</td><td>${t.qty}</td><td>${t.reqCode}</td>
+            <td><img class="thumb" src="${t.image}" /></td>
+            <td>
+              <button class="btn-emerald" onclick="approveTopup('${t.id}', true)">Approve</button>
+              <button class="btn-crimson" onclick="approveTopup('${t.id}', false)">Reject</button>
+            </td>
+          </tr>`)
+          .join("") || `<tr><td colspan="6">Pending မရှိပါ</td></tr>`;
+
+        document.getElementById("adminEmpRows").innerHTML = state.users
+          .map(u => `<tr>
+            <td>${u.code}</td><td>${u.name}</td><td>${u.role}</td><td>${u.coupons.toLocaleString()}</td>
+            <td><button class="btn-ghost" onclick="resetEmpPass('${u.code}')">Reset PW</button></td>
+          </tr>`)
+          .join("");
+
+        document.getElementById("auditRows").innerHTML = state.audit
+          .map(a => `<tr><td>${a.time}</td><td>${a.user}</td><td>${a.action}</td></tr>`)
+          .join("");
+      }
+    }
+
+    // Expose handlers for inline onclick attributes in ES module
+    Object.assign(window, {
+      quickLogin, handleLogin, logout, switchTab, selectNum,
+      submitPrediction, submitTopup, approveTopup, changePassword,
+      saveAdminConfig, drawWinner, openResultModal, closeResultModal,
+      addEmployee, resetEmpPass, seedDemoData, resetAllTestData
+    });
+
+    setInterval(() => {
+      const now = new Date();
+      document.getElementById("clockPill").textContent = now.toLocaleTimeString();
+      if (currentUser) renderGrid();
+    }, 1000);
+
+    initCloud();
+  </script>
+</body>
+</html>
