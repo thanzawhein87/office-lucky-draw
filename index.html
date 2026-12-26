@@ -386,6 +386,7 @@
       appId: "1:450366728092:web:e889660b49aeccbbe88a59"
     };
 
+    const FIRESTORE_DB_ID = "ai-studio-758e8689-ef24-438f-978b-b1a982fb5357";
     const STORAGE_KEY = "mm_lucky_draw_v1";
     const DEFAULT_STATE = {
       config: { multiplier: 80, maxPayoutLimit: 5000, commissionPct: 5, override: "AUTO", winningNumber: "" },
@@ -421,7 +422,7 @@
       const errNote = document.getElementById("syncErrorNote");
       try {
         const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        const db = getFirestore(app, FIRESTORE_DB_ID);
         cloudDocRef = doc(db, "office_lucky_draw", "state_v1");
 
         const snap = await getDoc(cloudDocRef);
