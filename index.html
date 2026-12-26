@@ -1,11 +1,11 @@
-index.html
+index-v3.html
 100%
 <!DOCTYPE html>
 <html lang="my">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>နှစ်သစ်ကူး ဝန်ထမ်း Coupon ခန့်မှန်းပွဲ (00–99) — Official</title>
+  <title>နှစ်သစ်ကူး ဝန်ထမ်း Coupon ခန့်မှန်းပွဲ (00–99) — Official Production</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
@@ -94,16 +94,21 @@ index.html
 
     /* Login */
     .login-box { max-width: 440px; margin: 40px auto; padding: 20px; }
-    .demo-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
 
-    /* Stats Bar (compact 4-col even on mobile) */
+    /* Stats Bar */
     .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
-    @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .stats-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-3 { grid-template-columns: 1fr; }
+    }
     .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; }
     .stat .k { font-size: 0.72rem; color: var(--text-muted); }
-    .stat .v { font-size: 1.12rem; font-weight: 800; color: var(--gold); margin-top: 2px; }
+    .stat .v { font-size: 1.08rem; font-weight: 800; color: var(--gold); margin-top: 2px; }
+    .stat .v.pos { color: #34d399; }
+    .stat .v.neg { color: #f87171; }
 
-    /* Quick Action Bar (Modal Triggers) */
+    /* Quick Action Bar */
     .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .action-btn {
       background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
@@ -119,7 +124,7 @@ index.html
 
     /* Filter Chips & Legend */
     .filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .chip {
       padding: 4px 10px; font-size: 0.76rem; border-radius: 999px;
       background: var(--bg-input); color: var(--text-muted); border: 1px solid var(--border);
@@ -161,15 +166,14 @@ index.html
     .num-tile .sub { font-size: 0.7rem; display: block; margin-top: 2px; }
 
     /* Tables */
-    .table-wrap { overflow-x: auto; max-height: 62vh; overflow-y: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    .table-wrap { overflow-x: auto; max-height: 60vh; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
     th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--gold); background: rgba(11, 20, 44, 0.95); position: sticky; top: 0; z-index: 2; }
 
-    /* Quick Amounts */
+    /* Quick Amounts & Layouts */
     .quick-amts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 12px; }
     .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-    .row-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 
     .alarm-banner {
       background: var(--crimson-soft); border: 1px solid var(--crimson);
@@ -186,20 +190,27 @@ index.html
       color: #fed7aa; padding: 8px 12px; border-radius: 10px; margin-bottom: 10px;
       font-size: 0.8rem; font-weight: 700; display: none; align-items: center; justify-content: space-between; gap: 8px;
     }
+    .tag {
+      display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.7rem; font-weight: 700;
+    }
+    .tag-win { background: var(--emerald-soft); color: #34d399; }
+    .tag-lose { background: var(--crimson-soft); color: #fca5a5; }
+    .tag-helper { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+    .tag-late { background: var(--orange-soft); color: #fdba74; border: 1px solid var(--orange); }
     .hidden { display: none !important; }
 
     /* Modals */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.8);
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82);
       display: flex; align-items: center; justify-content: center;
       z-index: 900; padding: 12px; backdrop-filter: blur(4px);
     }
     .modal-card {
-      width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
       background: var(--bg-panel); border: 1.5px solid var(--gold);
       border-radius: 16px; padding: 18px; position: relative;
     }
-    .modal-card.wide { max-width: 680px; }
+    .modal-card.wide { max-width: 720px; }
     .modal-head {
       display: flex; align-items: center; justify-content: space-between;
       margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
@@ -220,6 +231,8 @@ index.html
     }
     .thumb:hover { border-color: var(--gold); }
     .note-box { font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 0.85rem; }
+    .check-row input[type="checkbox"] { width: auto; }
   </style>
 </head>
 <body>
@@ -228,9 +241,10 @@ index.html
     <div class="topbar">
       <div class="brand">
         <h1>🧧 နှစ်သစ်ကူး Coupon ခန့်မှန်းပွဲ (00–99)</h1>
-        <p id="sessionInfo">မနက် 12:00 PM (11:30 ပိတ်) • ညနေ 4:30 PM (4:00 ပိတ်)</p>
+        <p id="sessionInfo">Round: - • မနက် 12:00 PM (11:30 ပိတ်) • ညနေ 4:30 PM (4:00 ပိတ်)</p>
       </div>
       <div class="status-group">
+        <span id="roundPill" class="pill sync">R-1</span>
         <span id="countdownPill" class="pill">--:--:--</span>
         <span id="sessionPill" class="pill open">ဖွင့်ထားသည်</span>
         <span id="cloudPill" class="pill sync">Connecting...</span>
@@ -238,33 +252,32 @@ index.html
       </div>
     </div>
 
-    <!-- Login View -->
+    <!-- Login View (Clean Production - No Quick Login / No Demo Buttons) -->
     <div id="loginView" class="card login-box">
       <h2 class="card-title">🔐 အကောင့်ဝင်ရန် (Code & Password)</h2>
       <div style="margin-bottom:10px;">
         <label>Employee Code / Admin ID</label>
-        <input id="loginCode" placeholder="ဥပမာ - admin, EMP-001, EMP-002" />
+        <input id="loginCode" placeholder="ဥပမာ - EMP-001" onkeydown="if(event.key==='Enter') handleLogin()" />
       </div>
       <div style="margin-bottom:12px;">
         <label>Password</label>
-        <input id="loginPass" type="password" placeholder="Password ရိုက်ထည့်ပါ" />
+        <input id="loginPass" type="password" placeholder="Password ရိုက်ထည့်ပါ" onkeydown="if(event.key==='Enter') handleLogin()" />
       </div>
       <button class="btn-gold" style="width:100%;" onclick="handleLogin()">ဝင်ရောက်မည်</button>
-
       <div id="syncErrorNote" class="note-box"></div>
     </div>
 
     <!-- Main App View -->
     <div id="appView" class="hidden">
-    <div id="offlineBanner" class="offline-banner">
-      <span id="offlineText">📡 Offline: Pending Sync Queue (0)</span>
-      <button class="btn-ghost btn-sm" onclick="flushOfflineQueue()">Sync Now</button>
-    </div>
-    <div id="pwaBanner" class="pwa-banner hidden">
-      <span>📱 <b>App အဖြစ် သုံးရန်:</b> Browser Menu (⋮ / Share) မှ <b>"Add to Home Screen"</b> ကို နှိပ်ပါ။</span>
-      <button class="btn-ghost btn-sm" onclick="dismissPwaBanner()">ပိတ်ရန်</button>
-    </div>
-    <div id="alarmBanner" class="alarm-banner"></div>
+      <div id="offlineBanner" class="offline-banner">
+        <span id="offlineText">📡 Offline: Pending Sync Queue (0)</span>
+        <button class="btn-ghost btn-sm" onclick="flushOfflineQueue()">Sync Now</button>
+      </div>
+      <div id="pwaBanner" class="pwa-banner hidden">
+        <span>📱 <b>App အဖြစ် သုံးရန်:</b> Chrome <code>⋮</code> သို့မဟုတ် Safari Share မှ <b>"Add to Home Screen"</b> ကို နှိပ်ပါ။</span>
+        <button class="btn-ghost btn-sm" onclick="dismissPwaBanner()">ပိတ်ရန်</button>
+      </div>
+      <div id="alarmBanner" class="alarm-banner"></div>
 
       <!-- Compact Stats -->
       <div class="stats">
@@ -274,19 +287,19 @@ index.html
         <div class="stat"><div class="k">နောက်ဆုံး ပေါက်ဂဏန်း</div><div id="statWin" class="v">--</div></div>
       </div>
 
-      <!-- Quick Action Bar (Opens Modals or Switches History View) -->
+      <!-- Quick Action Bar -->
       <div class="action-bar">
         <button class="action-btn active" id="nav-grid" onclick="switchView('grid')">🎯 00–99 Grid</button>
         <button class="action-btn" onclick="openTopupModal()">🎟️ Coupon တောင်းရန်</button>
-        <button class="action-btn" id="nav-history" onclick="switchView('history')">📜 မှတ်တမ်း / History</button>
+        <button class="action-btn" id="nav-history" onclick="switchView('history')">📜 ကျွန်ုပ်၏ History</button>
+        <button class="action-btn" id="nav-winners" onclick="switchView('winners')">🏆 Winner History</button>
         <button class="action-btn" onclick="openProfileModal()">👤 Password ပြောင်း</button>
-        <button class="action-btn" id="nav-report" onclick="switchView('report')">📊 Leaderboard</button>
         <button class="action-btn hidden" id="nav-admin" onclick="switchView('admin')">
           ⚙️ Admin <span id="pendingBadge" class="badge-dot hidden">0</span>
         </button>
       </div>
 
-      <!-- VIEW 1: 00-99 GRID (No scrolling needed to pick!) -->
+      <!-- VIEW 1: 00-99 GRID (Shows ONLY activeRound bets) -->
       <div id="view-grid" class="card">
         <div class="filter-row">
           <div class="chips" id="gridFilters">
@@ -307,63 +320,68 @@ index.html
         <div id="pickGrid" class="grid-100"></div>
       </div>
 
-      <!-- VIEW 2: HISTORY (Scrollable lists live here) -->
+      <!-- VIEW 2: PERSONAL HISTORY (STRICT ROLE-BASED PRIVACY: Own bets & topups ONLY) -->
       <div id="view-history" class="card hidden">
         <div class="card-title">
-          <span>📜 ကျွန်ုပ်၏ ခန့်မှန်းချက် & Coupon တောင်းခံမှု မှတ်တမ်း</span>
+          <span>📜 ကျွန်ုပ်၏ ခန့်မှန်းချက် & Coupon မှတ်တမ်း (ကိုယ်ပိုင်သီးသန့်)</span>
           <div class="chips">
-            <select id="histSessionFilter" style="width:auto; padding:5px 8px; font-size:0.78rem;" onchange="renderHistory()">
-              <option value="ALL">Session အားလုံး</option>
-              <option value="MORNING">MORNING (12:00 PM)</option>
-              <option value="EVENING">EVENING (4:30 PM)</option>
+            <select id="histRoundFilter" style="width:auto; padding:5px 8px; font-size:0.78rem;" onchange="renderHistory()">
+              <option value="ACTIVE">လက်ရှိ Round</option>
+              <option value="ALL">Round အားလုံး</option>
             </select>
           </div>
         </div>
-        <h4 style="margin:8px 0 6px; color:var(--gold); font-size:0.86rem;">ခန့်မှန်းချက်များ (Receipt ID ပါ)</h4>
+
+        <!-- My Round Summary Cards -->
+        <div class="stats-3" id="myRoundSummary"></div>
+
+        <h4 style="margin:8px 0 6px; color:var(--gold); font-size:0.86rem;">ကိုယ်ပိုင် ခန့်မှန်းချက်များ (Receipt ID ပါ)</h4>
         <div class="table-wrap" style="margin-bottom:14px;">
           <table>
-            <thead><tr><th>Receipt</th><th>Session</th><th>ဂဏန်း</th><th>Coupon</th><th>တင်သူ</th></tr></thead>
+            <thead><tr><th>Receipt</th><th>Round</th><th>ဂဏန်း</th><th>Coupon</th><th>တင်သူ / Tag</th><th>အချိန်</th></tr></thead>
             <tbody id="myBetRows"></tbody>
           </table>
         </div>
-        <h4 style="margin:8px 0 6px; color:var(--gold); font-size:0.86rem;">Coupon တောင်းခံမှု မှတ်တမ်း</h4>
+
+        <h4 style="margin:8px 0 6px; color:var(--gold); font-size:0.86rem;">ကိုယ်ပိုင် Coupon တောင်းခံမှု မှတ်တမ်း</h4>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Code</th><th>ပမာဏ</th><th>ပုံ</th><th>အခြေအနေ</th></tr></thead>
+            <thead><tr><th>Req Code</th><th>ပမာဏ</th><th>ပုံ</th><th>အခြေအနေ</th></tr></thead>
             <tbody id="myTopupRows"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- VIEW 3: REPORT / LEADERBOARD -->
-      <div id="view-report" class="card hidden">
+      <!-- VIEW 3: WINNER HISTORY (Public Draw Results, respects showWinnerNames toggle) -->
+      <div id="view-winners" class="card hidden">
         <div class="card-title">
-          <span>📊 Leaderboard & Winner Summary</span>
-          <button class="btn-ghost btn-sm" onclick="exportCsv('bets')">CSV Export (Bets)</button>
+          <span>🏆 ပေါက်ဂဏန်း မှတ်တမ်း (Winner History)</span>
         </div>
-        <div id="winnerSummary" class="info-box hidden"></div>
+        <div id="winnerPrivacyNote" class="info-box" style="margin-bottom:10px;"></div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Rank</th><th>Code</th><th>အမည်</th><th>Status</th><th>Coupon</th><th>ခန့်မှန်းမှု</th></tr></thead>
-            <tbody id="leaderboardRows"></tbody>
+            <thead><tr><th>Round</th><th>ပေါက်ဂဏန်း</th><th>ကြေညာချိန်</th><th>ကံထူးရှင် / ရလဒ်</th><th>ကျွန်ုပ်၏ အခြေအနေ</th></tr></thead>
+            <tbody id="winnerHistoryRows"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- VIEW 4: ADMIN (Action buttons open Modals; tables scroll cleanly) -->
+      <!-- VIEW 4: ADMIN CONTROL CENTER (Full Access ONLY for admin) -->
       <div id="view-admin" class="card hidden">
         <div class="card-title">
-          <span>⚙️ Admin Control Center</span>
+          <span>⚙️ Admin Control Center (Full Access)</span>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
             <button class="btn-gold btn-sm" onclick="openConfigModal()">⚙️ Config & Limit</button>
             <button class="btn-emerald btn-sm" onclick="openDrawModal()">🏆 ပေါက်ဂဏန်းကြေညာ</button>
             <button class="btn-ghost btn-sm" onclick="openAddEmpModal()">+ ဝန်ထမ်းထည့်</button>
+            <button class="btn-ghost btn-sm" onclick="openBulkImportModal()">📥 Bulk Import</button>
             <button class="btn-ghost btn-sm" onclick="emergencyToggle()" id="freezeBtn">🛑 Emergency Freeze</button>
           </div>
         </div>
 
-        <!-- Live Exposure Summary -->
-        <div class="stats" id="adminExposureStats" style="margin-bottom:10px;"></div>
+        <!-- Live Exposure & Settlement Reconciliation Stats -->
+        <div class="stats" id="adminExposureStats" style="margin-bottom:8px;"></div>
+        <div id="reconcileBox" class="info-box" style="margin-bottom:10px;"></div>
 
         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
           <button class="btn-ghost btn-sm" onclick="exportCsv('bets')">📥 Bets CSV</button>
@@ -374,10 +392,20 @@ index.html
           <button class="btn-ghost btn-sm" onclick="saveCloudSnapshot()">☁️ Cloud Backup</button>
           <button class="btn-ghost btn-sm" onclick="restoreCloudSnapshot()">♻️ Restore Backup</button>
           <button class="btn-ghost btn-sm" onclick="undoLastDraw()">↩️ Undo Draw</button>
-
-          <button class="btn-crimson btn-sm" onclick="resetAllTestData()">Clear Session Bets</button>
         </div>
 
+        <!-- Admin Late Sync / Conflict Queue (if any) -->
+        <div id="lateSyncWrap" class="hidden" style="margin-bottom:14px;">
+          <h4 style="color:var(--orange); margin:6px 0; font-size:0.88rem;">⚠️ Cutoff ကျော်မှ ရောက်လာသော Offline Sync Bet များ (LATE_SYNC)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Receipt</th><th>Round</th><th>ဝန်ထမ်း</th><th>ဂဏန်း</th><th>Coupon</th><th>လုပ်ဆောင်ချက်</th></tr></thead>
+              <tbody id="lateSyncRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Pending Top-ups -->
         <h4 style="color:var(--gold); margin:10px 0 6px; font-size:0.88rem;">🎟️ Pending Coupon Top-Up Requests</h4>
         <div class="table-wrap" style="margin-bottom:14px;">
           <table>
@@ -386,6 +414,26 @@ index.html
           </table>
         </div>
 
+        <!-- Admin All Bets History (with Helper & Round filter) -->
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin:10px 0 6px;">
+          <h4 style="color:var(--gold); margin:0; font-size:0.88rem;">📋 ဝန်ထမ်းအားလုံး၏ Bet History (Admin သီးသန့်)</h4>
+          <div class="chips">
+            <select id="adminBetFilter" style="width:auto; padding:5px 8px; font-size:0.78rem;" onchange="renderAdminTables()">
+              <option value="ALL">အားလုံး</option>
+              <option value="ACTIVE">လက်ရှိ Round သာ</option>
+              <option value="HELPER">Helper ကူတင်ထားမှုသာ</option>
+            </select>
+            <input id="adminBetSearch" placeholder="Code / ဂဏန်း / Receipt" style="width:170px; padding:5px 8px; font-size:0.78rem;" oninput="renderAdminTables()" />
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead><tr><th>Receipt</th><th>Round</th><th>ဝန်ထမ်း</th><th>ဂဏန်း</th><th>Coupon</th><th>တင်သူ / Comm</th><th>Void</th></tr></thead>
+            <tbody id="adminAllBetRows"></tbody>
+          </table>
+        </div>
+
+        <!-- Admin Employee List -->
         <h4 style="color:var(--gold); margin:10px 0 6px; font-size:0.88rem;">👥 ဝန်ထမ်း စာရင်း & Status (ACTIVE / SUSPENDED)</h4>
         <div class="table-wrap" style="margin-bottom:14px;">
           <table>
@@ -394,9 +442,10 @@ index.html
           </table>
         </div>
 
+        <!-- Admin Audit Log -->
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin:10px 0 6px;">
-          <h4 style="color:var(--gold); margin:0; font-size:0.88rem;">📜 Audit Log & Search (Receipt / Code / Action)</h4>
-          <input id="auditSearch" placeholder="ရှာရန် (ဥပမာ EMP-001, BET-)" style="width:220px; padding:5px 8px; font-size:0.78rem;" oninput="renderAdminTables()" />
+          <h4 style="color:var(--gold); margin:0; font-size:0.88rem;">📜 Audit Log & Search</h4>
+          <input id="auditSearch" placeholder="ရှာရန် (EMP-001, DRAW, BET-)" style="width:220px; padding:5px 8px; font-size:0.78rem;" oninput="renderAdminTables()" />
         </div>
         <div class="table-wrap">
           <table>
@@ -410,7 +459,7 @@ index.html
 
   <!-- ========== MODALS ========== -->
 
-  <!-- 1. PICK / BET MODAL (Opens on tap of any 00-99 tile) -->
+  <!-- 1. PICK / BET MODAL -->
   <div id="pickModal" class="modal-backdrop hidden" onclick="closeModal('pickModal')">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-head">
@@ -435,9 +484,9 @@ index.html
         <button id="pmSubmitBtn" class="btn-emerald" style="width:100%;" onclick="submitPredictionFromModal()">ခန့်မှန်းချက် တင်မည်</button>
       </div>
 
-      <!-- Admin Bet Breakdown for this number -->
+      <!-- Admin-only breakdown for this number in activeRound -->
       <div id="pmAdminBetsWrap" class="hidden" style="margin-top:12px;">
-        <h4 style="margin:0 0 6px; font-size:0.84rem; color:var(--gold);">ဤဂဏန်းပေါ် တင်ထားသော စာရင်း</h4>
+        <h4 style="margin:0 0 6px; font-size:0.84rem; color:var(--gold);">ဤ Round တွင် ဤဂဏန်းပေါ် တင်ထားသူများ</h4>
         <div class="table-wrap" style="max-height:180px;">
           <table>
             <thead><tr><th>Receipt</th><th>ဝန်ထမ်း</th><th>Coupon</th><th>Void</th></tr></thead>
@@ -461,7 +510,7 @@ index.html
       </div>
       <div style="margin-bottom:8px;"><label>Screenshot ပုံ *</label><input id="topupFile" type="file" accept="image/*" /></div>
       <div style="margin-bottom:12px;"><label>မှတ်ချက်</label><input id="topupNote" placeholder="ဥပမာ - 88 အတွက်" /></div>
-      <button class="btn-gold" style="width:100%;" onclick="submitTopup()">တောင်းခံစာ ပို့မည်</button>
+      <button id="topupSubmitBtn" class="btn-gold" style="width:100%;" onclick="submitTopup()">တောင်းခံစာ ပို့မည်</button>
     </div>
   </div>
 
@@ -485,17 +534,18 @@ index.html
   <div id="configModal" class="modal-backdrop hidden" onclick="closeModal('configModal')">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-head">
-        <h3>⚙️ Config & Limit Settings</h3>
+        <h3>⚙️ Config, Limit & Privacy Settings</h3>
         <button class="modal-close" onclick="closeModal('configModal')">✕ ပိတ်</button>
       </div>
       <div class="row-2" style="margin-bottom:8px;">
         <div><label>Multiplier (အဆ)</label><input id="cfgMult" type="number" min="1" /></div>
         <div><label>Max Payout Limit</label><input id="cfgLimit" type="number" min="100" /></div>
         <div><label>Per-Pick Max (တစ်ကြိမ်)</label><input id="cfgPerPick" type="number" min="1" /></div>
-        <div><label>User Session Cap (တစ်ပွဲစာ)</label><input id="cfgSessionCap" type="number" min="1" /></div>
+        <div><label>User Round Cap (တစ်ပွဲစာ)</label><input id="cfgSessionCap" type="number" min="1" /></div>
         <div><label>Helper Commission %</label><input id="cfgComm" type="number" min="0" max="50" /></div>
+        <div><label>Admin Auto-Logout (မိနစ်)</label><input id="cfgIdleMin" type="number" min="0" max="120" /></div>
       </div>
-      <div style="margin-bottom:12px;">
+      <div style="margin-bottom:8px;">
         <label>Session Override</label>
         <select id="cfgOverride">
           <option value="AUTO">AUTO (11:30 AM / 4:00 PM ပိတ်)</option>
@@ -503,11 +553,19 @@ index.html
           <option value="FORCE_LOCK">FORCE LOCK (ပိတ်ထားမည်)</option>
         </select>
       </div>
-      <button class="btn-gold" style="width:100%;" onclick="saveAdminConfig()">သိမ်းမည်</button>
+      <div class="check-row">
+        <input id="cfgShowWinners" type="checkbox" />
+        <label for="cfgShowWinners" style="margin:0; color:var(--text);">Winner History တွင် ကံထူးရှင် အမည်/Code ကို အများအား ပြသမည်</label>
+      </div>
+      <div class="check-row">
+        <input id="cfgAutoClearImg" type="checkbox" />
+        <label for="cfgAutoClearImg" style="margin:0; color:var(--text);">Approve/Reject လုပ်ပြီးတာနဲ့ Screenshot ပုံကို အလိုအလျောက် ရှင်းမည်</label>
+      </div>
+      <button class="btn-gold" style="width:100%; margin-top:8px;" onclick="saveAdminConfig()">သိမ်းမည်</button>
     </div>
   </div>
 
-  <!-- 5. DRAW WINNER MODAL -->
+  <!-- 5. DRAW WINNER MODAL (With Pre-Draw Preview!) -->
   <div id="drawModal" class="modal-backdrop hidden" onclick="closeModal('drawModal')">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-head">
@@ -515,8 +573,12 @@ index.html
         <button class="modal-close" onclick="closeModal('drawModal')">✕ ပိတ်</button>
       </div>
       <label>ပေါက်ဂဏန်း (00–99)</label>
-      <input id="cfgWinNum" maxlength="2" placeholder="ဥပမာ - 27" style="font-size:1.3rem; text-align:center; font-weight:800; margin-bottom:12px;" />
-      <button class="btn-emerald" style="width:100%;" onclick="drawWinner()">ကြေညာပြီး ဆုပေါင်းထည့်မည်</button>
+      <input id="cfgWinNum" maxlength="2" placeholder="ဥပမာ - 27" style="font-size:1.35rem; text-align:center; font-weight:800; margin-bottom:10px;" oninput="updateDrawPreview()" />
+      <div id="drawPreviewBox" class="info-box">ဂဏန်း ၂ လုံး ရိုက်ထည့်ပါက ပေါက်မည့်ဦးရေနှင့် ဆုပေးရမည့် Coupon ကို ကြိုတွက်ပြပါမည်။</div>
+      <div class="note-box" style="margin-bottom:10px;">
+        * ကြေညာပြီးသည်နှင့် ဆုငွေအား အလိုအလျောက် ပေါင်းထည့်ပေးပြီး လက်ရှိ <b>00–99 Grid</b> သည် ပွဲအသစ် (<b>Round အသစ်</b>) အတွက် အလိုအလျောက် <code>0</code> ပြန်ဖြစ်သွားပါမည်။ (ယခင် မှတ်တမ်းများ History ထဲတွင် ကျန်ရှိနေပါမည်။)
+      </div>
+      <button id="drawSubmitBtn" class="btn-emerald" style="width:100%;" onclick="drawWinner()">ကြေညာပြီး Round အသစ်စမည်</button>
     </div>
   </div>
 
@@ -538,7 +600,28 @@ index.html
     </div>
   </div>
 
-  <!-- 7. IMAGE ZOOM MODAL -->
+  <!-- 7. BULK EMPLOYEE IMPORT MODAL -->
+  <div id="bulkImportModal" class="modal-backdrop hidden" onclick="closeModal('bulkImportModal')">
+    <div class="modal-card wide" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>📥 Bulk Employee Import (CSV / Excel Paste)</h3>
+        <button class="modal-close" onclick="closeModal('bulkImportModal')">✕ ပိတ်</button>
+      </div>
+      <div class="info-box">
+        တစ်ကြောင်းလျှင် ဝန်ထမ်းတစ်ဦး ပုံစံ: <code>code,name,pass,role,coupons</code><br/>
+        ဥပမာ:<br/>
+        <code>EMP-010,ကိုကျော်,1234,employee,30</code><br/>
+        <code>EMP-011,မမိုး,1234,helper,50</code>
+      </div>
+      <textarea id="bulkCsvText" rows="7" placeholder="EMP-010,ကိုကျော်,1234,employee,30"></textarea>
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn-emerald" style="flex:1;" onclick="runBulkImport()">အကုန်ထည့်သွင်းမည်</button>
+        <button class="btn-ghost" onclick="closeModal('bulkImportModal')">ပိတ်ရန်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. IMAGE ZOOM MODAL -->
   <div id="imgModal" class="modal-backdrop hidden" onclick="closeModal('imgModal')">
     <div class="modal-card wide" style="text-align:center;" onclick="event.stopPropagation()">
       <div id="imgMeta" style="font-size:0.84rem; color:var(--gold); margin-bottom:8px; font-weight:700;"></div>
@@ -547,7 +630,7 @@ index.html
     </div>
   </div>
 
-  <!-- 8. WIN / LOSE RESULT MODAL -->
+  <!-- 9. WIN / LOSE RESULT MODAL (Reads from lastDrawSummary!) -->
   <div id="resultModal" class="modal-backdrop hidden" onclick="closeModal('resultModal')">
     <div class="modal-card" style="text-align:center;" onclick="event.stopPropagation()">
       <div id="resIcon" class="anim-badge">🎉</div>
@@ -571,11 +654,33 @@ index.html
     };
 
     const FIRESTORE_DB_ID = "ai-studio-758e8689-ef24-438f-978b-b1a982fb5357";
-    const STORAGE_KEY = "mm_lucky_draw_v2";
-    const SNAPSHOT_KEY = "mm_lucky_draw_snapshot";
+    const STORAGE_KEY = "mm_lucky_draw_prod_v3";
+    const SNAPSHOT_KEY = "mm_lucky_draw_snapshot_v3";
+    const QUEUE_KEY = "mm_lucky_draw_offline_queue_v3";
+
+    function makeRoundId(seq = 1) {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `R-${y}${m}${day}-${seq}`;
+    }
 
     const DEFAULT_STATE = {
-      config: { multiplier: 80, maxPayoutLimit: 5000, perPickMax: 50, sessionCap: 200, commissionPct: 5, override: "AUTO", winningNumber: "" },
+      roundSeq: 1,
+      activeRound: makeRoundId(1),
+      config: {
+        multiplier: 80,
+        maxPayoutLimit: 5000,
+        perPickMax: 50,
+        sessionCap: 200,
+        commissionPct: 5,
+        override: "AUTO",
+        winningNumber: "",
+        showWinnerNames: true,
+        autoClearApprovedImages: false,
+        adminIdleMinutes: 15
+      },
       users: [
         { code: "admin", name: "Admin / သူဌေး", pass: "admin123", role: "admin", coupons: 99999, status: "ACTIVE" },
         { code: "EMP-001", name: "ကိုအောင်အောင်", pass: "1234", role: "employee", coupons: 30, status: "ACTIVE" },
@@ -583,33 +688,71 @@ index.html
       ],
       bets: [],
       topups: [],
-      audit: [{ time: new Date().toLocaleTimeString(), user: "SYSTEM", action: "System initialized" }]
+      drawHistory: [],
+      lateSyncQueue: [],
+      usedTokens: [],
+      lastDrawSummary: null,
+      totalIssuedCoupons: 99999 + 30 + 40,
+      audit: [{ time: new Date().toLocaleTimeString(), user: "SYSTEM", action: "Production v3 initialized" }]
     };
 
     let state = loadLocalState();
     let currentUser = null;
     let activeNum = null;
+    let currentSubmitToken = "";
+    let isSubmittingBet = false;
     let gridFilter = "ALL";
     let cloudDocRef = null;
     let cloudReady = false;
-    let lastWinningAnnounced = "";
+    let lastDrawAnnouncedId = "";
     let db = null;
+    let idleTimer = null;
+    let offlineQueue = [];
+    try { offlineQueue = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]"); } catch { offlineQueue = []; }
+
+    function normalizeState(raw) {
+      const base = structuredClone(DEFAULT_STATE);
+      const merged = {
+        ...base,
+        ...(raw || {}),
+        config: { ...base.config, ...((raw && raw.config) || {}) },
+        users: ((raw && raw.users) || base.users).map(u => ({ status: "ACTIVE", ...u })),
+        bets: (raw && raw.bets) || [],
+        topups: (raw && raw.topups) || [],
+        drawHistory: (raw && raw.drawHistory) || [],
+        lateSyncQueue: (raw && raw.lateSyncQueue) || [],
+        usedTokens: (raw && raw.usedTokens) || [],
+        audit: (raw && raw.audit) || []
+      };
+      if (!merged.activeRound) merged.activeRound = makeRoundId(merged.roundSeq || 1);
+      if (typeof merged.totalIssuedCoupons !== "number") {
+        merged.totalIssuedCoupons = merged.users.reduce((s, u) => s + Number(u.coupons || 0), 0);
+      }
+      return merged;
+    }
 
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(DEFAULT_STATE),
-          ...parsed,
-          config: { ...DEFAULT_STATE.config, ...(parsed.config || {}) },
-          users: (parsed.users || DEFAULT_STATE.users).map(u => ({ status: "ACTIVE", ...u }))
-        };
+        return raw ? normalizeState(JSON.parse(raw)) : structuredClone(DEFAULT_STATE);
       } catch {
         return structuredClone(DEFAULT_STATE);
       }
     }
+
+    function resetIdleTimer() {
+      if (idleTimer) clearTimeout(idleTimer);
+      if (!currentUser || currentUser.role !== "admin") return;
+      const mins = Number(state.config.adminIdleMinutes || 0);
+      if (mins <= 0) return;
+      idleTimer = setTimeout(() => {
+        if (currentUser && currentUser.role === "admin") {
+          alert(`လုံခြုံရေးအရ ${mins} မိနစ် လှုပ်ရှားမှု မရှိသဖြင့် Admin အကောင့် အလိုအလျောက် ထွက်သွားပါပြီ။`);
+          logout();
+        }
+      }, mins * 60 * 1000);
+    }
+    ["click", "keydown", "touchstart"].forEach(ev => window.addEventListener(ev, resetIdleTimer, { passive: true }));
 
     async function initCloud() {
       const pill = document.getElementById("cloudPill");
@@ -624,14 +767,8 @@ index.html
 
         onSnapshot(cloudDocRef, (docSnap) => {
           if (!docSnap.exists()) return;
-          const prevWin = state.config?.winningNumber || "";
-          const d = docSnap.data();
-          state = {
-            ...structuredClone(DEFAULT_STATE),
-            ...d,
-            config: { ...DEFAULT_STATE.config, ...(d.config || {}) },
-            users: (d.users || DEFAULT_STATE.users).map(u => ({ status: "ACTIVE", ...u }))
-          };
+          const prevDrawId = state.lastDrawSummary?.drawId || "";
+          state = normalizeState(docSnap.data());
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           cloudReady = true;
           pill.textContent = "Firestore Live";
@@ -640,13 +777,20 @@ index.html
 
           if (currentUser) {
             const fresh = state.users.find(u => u.code === currentUser.code);
-            if (fresh) currentUser = fresh;
+            if (fresh) {
+              if (fresh.status === "SUSPENDED") {
+                alert("ဤအကောင့်ကို Admin မှ ယာယီပိတ်လိုက်ပါပြီ။");
+                return logout();
+              }
+              currentUser = fresh;
+            }
             renderAll();
-            const nowWin = state.config.winningNumber || "";
-            if (nowWin && nowWin !== prevWin && nowWin !== lastWinningAnnounced) {
-              lastWinningAnnounced = nowWin;
-              const myHits = state.bets.filter(b => b.num === nowWin && b.targetCode === currentUser.code);
-              openResultModal(myHits.length > 0, nowWin, myHits);
+
+            // Trigger Result Modal reliably from lastDrawSummary (even though grid already reset!)
+            const sum = state.lastDrawSummary;
+            if (sum && sum.drawId && sum.drawId !== prevDrawId && sum.drawId !== lastDrawAnnouncedId) {
+              lastDrawAnnouncedId = sum.drawId;
+              showResultFromSummary(sum);
             }
           }
         }, (err) => {
@@ -654,12 +798,14 @@ index.html
           pill.textContent = "Rules / Offline";
           pill.className = "pill locked";
           errNote.textContent = `Sync Note: ${err.message}`;
+          updateOfflineBanner();
         });
       } catch (err) {
         cloudReady = false;
         pill.textContent = "Offline Fallback";
         pill.className = "pill locked";
         errNote.textContent = `Init Note: ${err.message}`;
+        updateOfflineBanner();
       }
     }
 
@@ -677,12 +823,7 @@ index.html
 
     function logAudit(user, action) {
       state.audit.unshift({ time: new Date().toLocaleTimeString(), user, action });
-      state.audit = state.audit.slice(0, 200);
-    }
-
-    function getCurrentSession() {
-      const now = new Date();
-      return (now.getHours() * 60 + now.getMinutes()) < (12 * 60 + 15) ? "MORNING (12:00 PM)" : "EVENING (4:30 PM)";
+      state.audit = state.audit.slice(0, 250);
     }
 
     function isSessionOpen() {
@@ -703,16 +844,8 @@ index.html
       const next = targets.find(t => t > curSec);
       if (!next) return now.toLocaleTimeString();
       const diff = next - curSec;
-      const h = String(Math.floor(diff / 3600)).padStart(2, "0");
-      const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
-      const s = String(diff % 60).padStart(2, "0");
-      return `ပိတ်ရန် ${h}:${m}:${s}`;
+      return `ပိတ်ရန် ${String(Math.floor(diff / 3600)).padStart(2, "0")}:${String(Math.floor((diff % 3600) / 60)).padStart(2, "0")}:${String(diff % 60).padStart(2, "0")}`;
     }
-
-
-    const QUEUE_KEY = "mm_lucky_draw_offline_queue";
-    let offlineQueue = [];
-    try { offlineQueue = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]"); } catch { offlineQueue = []; }
 
     function updateOfflineBanner() {
       const b = document.getElementById("offlineBanner");
@@ -730,11 +863,40 @@ index.html
     async function flushOfflineQueue() {
       if (!cloudDocRef || !cloudReady) return alert("Firestore ချိတ်ဆက်မှု မရသေးပါ။");
       if (offlineQueue.length === 0) return alert("Sync လုပ်ရန် မရှိပါ။");
-      await saveState();
+
+      const isLate = !isSessionOpen();
+      let synced = 0, flagged = 0;
+      for (const item of offlineQueue) {
+        if (isLate || item.roundId !== state.activeRound) {
+          state.lateSyncQueue.unshift({ ...item, flag: "LATE_SYNC" });
+          flagged++;
+        } else {
+          state.bets.unshift(item);
+          synced++;
+        }
+      }
       offlineQueue = [];
       localStorage.setItem(QUEUE_KEY, "[]");
+      logAudit(currentUser?.code || "SYSTEM", `Flushed offline queue: ${synced} synced, ${flagged} LATE_SYNC`);
+      await saveState();
       updateOfflineBanner();
-      alert("✅ Offline Queue အားလုံးကို Cloud သို့ Sync လုပ်ပြီးပါပြီ။");
+      alert(`✅ Sync ပြီးပါပြီ! (ပုံမှန်: ${synced}, LATE_SYNC: ${flagged})`);
+    }
+
+    function handleLateSyncAction(id, approve) {
+      const idx = state.lateSyncQueue.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const item = state.lateSyncQueue[idx];
+      if (approve) {
+        state.bets.unshift({ ...item, roundId: state.activeRound, flag: "LATE_APPROVED" });
+        logAudit(currentUser.code, `LATE_SYNC APPROVED ${item.id} (${item.targetCode})`);
+      } else {
+        const u = state.users.find(x => x.code === (item.payerCode || item.targetCode));
+        if (u) u.coupons += item.amount;
+        logAudit(currentUser.code, `LATE_SYNC REJECTED & REFUNDED ${item.id}`);
+      }
+      state.lateSyncQueue.splice(idx, 1);
+      saveState();
     }
 
     function dismissPwaBanner() {
@@ -748,79 +910,8 @@ index.html
       }
     }
 
-    async function saveCloudSnapshot() {
-      localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(state));
-      if (db && cloudReady) {
-        try {
-          const snapRef = doc(db, "office_lucky_draw", "backup_latest");
-          const slim = structuredClone(state);
-          slim.topups = (slim.topups || []).map(t => ({ ...t, image: "" }));
-          await setDoc(snapRef, { ...slim, savedAt: new Date().toISOString() });
-          logAudit(currentUser.code, "Saved Cloud & Local Backup Snapshot");
-          await saveState();
-          return alert("✅ Cloud Backup Snapshot သိမ်းပြီးပါပြီ။");
-        } catch (err) {
-          return alert("Local သိမ်းပြီးသော်လည်း Cloud Backup Error: " + err.message);
-        }
-      }
-      alert("✅ Local Backup Snapshot သိမ်းပြီးပါပြီ (Offline)။");
-    }
-
-    async function restoreCloudSnapshot() {
-      if (!confirm("နောက်ဆုံး Backup Snapshot အတိုင်း ပြန်တင်မည်လား?")) return;
-      if (db && cloudReady) {
-        try {
-          const snapRef = doc(db, "office_lucky_draw", "backup_latest");
-          const snap = await getDoc(snapRef);
-          if (snap.exists()) {
-            const d = snap.data();
-            delete d.savedAt;
-            state = { ...structuredClone(DEFAULT_STATE), ...d };
-            logAudit(currentUser.code, "Restored Cloud Backup Snapshot");
-            await saveState();
-            return alert("✅ Cloud Backup မှ ပြန်တင်ပြီးပါပြီ။");
-          }
-        } catch (err) {
-          console.warn(err);
-        }
-      }
-      restoreSnapshot();
-    }
-
-    function undoLastDraw() {
-      const raw = localStorage.getItem("mm_last_draw_backup");
-      if (!raw) return alert("Undo လုပ်ရန် မကြာသေးမီက Draw မှတ်တမ်း မရှိပါ။");
-      if (!confirm("နောက်ဆုံး ပေါက်ဂဏန်းကြေညာမှုကို ပြန်ဖျက်ပြီး Coupon များကို မူလအတိုင်း ပြန်ထားမည်လား?")) return;
-      state = JSON.parse(raw);
-      lastWinningAnnounced = state.config.winningNumber || "";
-      logAudit(currentUser.code, "UNDO last draw");
-      saveState();
-      localStorage.removeItem("mm_last_draw_backup");
-      alert("✅ နောက်ဆုံး Draw ကို ပြန်ဖျက်ပြီးပါပြီ။");
-    }
-
-    function renderWinnerSummary() {
-      const box = document.getElementById("winnerSummary");
-      if (!box) return;
-      const win = state.config.winningNumber;
-      if (!win) {
-        box.classList.add("hidden");
-        return;
-      }
-      const hits = state.bets.filter(b => b.num === win);
-      const totalPrize = hits.reduce((s, h) => s + h.amount * Number(state.config.multiplier || 80), 0);
-      const names = [...new Set(hits.map(h => h.targetCode))];
-      box.classList.remove("hidden");
-      box.innerHTML = `
-        <div style="color:var(--gold); font-weight:800; font-size:0.95rem;">🏆 နောက်ဆုံး ပေါက်ဂဏန်း: ${win}</div>
-        <div>ကံထူးရှင် အရေအတွက်: <b>${names.length} ဦး</b> (${names.length ? names.join(", ") : "မရှိပါ"}) • စုစုပေါင်း ဆုပေး Coupon: <b>${totalPrize.toLocaleString()}</b></div>
-      `;
-    }
-
     function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
-
-
 
     function handleLogin() {
       const code = document.getElementById("loginCode").value.trim();
@@ -829,26 +920,31 @@ index.html
       if (!user) return alert("Code သို့မဟုတ် Password မှားယွင်းနေပါသည်။");
       if (user.status === "SUSPENDED") return alert("ဤအကောင့်ကို Admin မှ ယာယီပိတ်ထားပါသည်။");
       currentUser = user;
+      lastDrawAnnouncedId = state.lastDrawSummary?.drawId || "";
       logAudit(user.code, `Logged in (${user.role})`);
       saveState();
       document.getElementById("loginView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
       document.getElementById("logoutBtn").classList.remove("hidden");
       document.getElementById("nav-admin").classList.toggle("hidden", user.role !== "admin");
+      resetIdleTimer();
       switchView("grid");
     }
 
     function logout() {
+      if (idleTimer) clearTimeout(idleTimer);
       if (currentUser) logAudit(currentUser.code, "Logged out");
       currentUser = null;
       saveState();
       document.getElementById("appView").classList.add("hidden");
       document.getElementById("logoutBtn").classList.add("hidden");
       document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("loginPass").value = "";
     }
 
     function switchView(name) {
-      ["grid", "history", "report", "admin"].forEach(v => {
+      if (name === "admin" && currentUser?.role !== "admin") return;
+      ["grid", "history", "winners", "admin"].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle("hidden", v !== name);
         const btn = document.getElementById(`nav-${v}`);
         if (btn) btn.classList.toggle("active", v === name);
@@ -863,8 +959,13 @@ index.html
       renderGrid();
     }
 
+    // ONLY counts activeRound bets so grid is clean after every draw!
+    function activeRoundBets() {
+      return state.bets.filter(b => (b.roundId || state.activeRound) === state.activeRound);
+    }
+
     function numStats(numStr) {
-      const numBets = state.bets.filter(b => b.num === numStr);
+      const numBets = activeRoundBets().filter(b => b.num === numStr);
       const totalCoupons = numBets.reduce((s, b) => s + b.amount, 0);
       const mult = Number(state.config.multiplier || 80);
       const limit = Number(state.config.maxPayoutLimit || 5000);
@@ -909,12 +1010,15 @@ index.html
 
     function openPickModal(num) {
       activeNum = num;
+      currentSubmitToken = `TOK-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      isSubmittingBet = false;
+
       const st = numStats(num);
       const open = isSessionOpen();
-      document.getElementById("pmTitle").textContent = `🎯 ဂဏန်း ${num}`;
+      document.getElementById("pmTitle").textContent = `🎯 ဂဏန်း ${num} (${state.activeRound})`;
       document.getElementById("pmInfo").innerHTML = `
-        <div>လက်ရှိ တင်ထားသော Coupon: <b>${st.totalCoupons.toLocaleString()}</b> (${Math.min(100, Math.round(st.pct))}%)</div>
-        <div>ကျန်ရှိသော Limit: <b style="color:var(--gold);">${st.remainingCoupons.toLocaleString()} Coupon</b> (Max ${st.maxCoupons} / Limit ${st.limit.toLocaleString()})</div>
+        <div>လက်ရှိ Round တင်ထားသော Coupon: <b>${st.totalCoupons.toLocaleString()}</b> (${Math.min(100, Math.round(st.pct))}%)</div>
+        <div>ကျန်ရှိသော Limit: <b style="color:var(--gold);">${st.remainingCoupons.toLocaleString()} Coupon</b> (Max ${st.maxCoupons})</div>
         <div>ပေါက်ပါက ပေးရမည်: <b>${st.estPayout.toLocaleString()}</b></div>
       `;
 
@@ -950,6 +1054,7 @@ index.html
     }
 
     async function submitPredictionFromModal() {
+      if (isSubmittingBet) return;
       if (!isSessionOpen()) return alert("ခန့်မှန်းချိန် ပိတ်ထားပါသည်။");
       const num = activeNum;
       const amt = parseInt(document.getElementById("pmAmount").value, 10);
@@ -961,26 +1066,32 @@ index.html
       }
 
       const targetCode = currentUser.role === "helper" ? document.getElementById("pmHelperTarget").value : currentUser.code;
-      const curSession = getCurrentSession();
-      const userSessionTotal = state.bets.filter(b => b.targetCode === targetCode && b.session === curSession).reduce((s, b) => s + b.amount, 0);
+      const roundTotal = activeRoundBets().filter(b => b.targetCode === targetCode).reduce((s, b) => s + b.amount, 0);
       const sessionCap = Number(state.config.sessionCap || 200);
-      if (userSessionTotal + amt > sessionCap && currentUser.role !== "admin") {
-        return alert(`ဤ Session အတွက် ဝန်ထမ်းတစ်ဦး အများဆုံး ${sessionCap} Coupon သာ တင်နိုင်ပါသည် (လက်ရှိ: ${userSessionTotal})။`);
+      if (roundTotal + amt > sessionCap && currentUser.role !== "admin") {
+        return alert(`ဤ Round အတွက် ဝန်ထမ်းတစ်ဦး အများဆုံး ${sessionCap} Coupon သာ တင်နိုင်ပါသည် (လက်ရှိ: ${roundTotal})။`);
       }
-      if (!confirm(`ဂဏန်း ${num} အတွက် ${amt} Coupon တင်မည်မှာ သေချာပါသလား?`)) return;
+      if (!confirm(`${state.activeRound} — ဂဏန်း ${num} အတွက် ${amt} Coupon တင်မည်မှာ သေချာပါသလား?`)) return;
+
+      const btn = document.getElementById("pmSubmitBtn");
+      isSubmittingBet = true;
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
 
       const receiptId = `BET-${num}-${String(Date.now()).slice(-4)}`;
+      const token = currentSubmitToken;
 
-      // Use Firestore Transaction when online to prevent race conditions!
       if (db && cloudDocRef && cloudReady) {
         try {
           await runTransaction(db, async (tx) => {
             const snap = await tx.get(cloudDocRef);
             if (!snap.exists()) throw new Error("Database not found");
-            const data = snap.data();
+            const data = normalizeState(snap.data());
+            if (data.usedTokens.includes(token)) throw new Error("Duplicate submit prevented!");
+
             const mult = Number(data.config.multiplier || 80);
             const limit = Number(data.config.maxPayoutLimit || 5000);
-            const totalNow = (data.bets || []).filter(b => b.num === num).reduce((s, b) => s + b.amount, 0);
+            const totalNow = data.bets.filter(b => b.roundId === data.activeRound && b.num === num).reduce((s, b) => s + b.amount, 0);
             if ((totalNow + amt) * mult > limit) throw new Error("Limit ကျော်လွန်သွားပါပြီ!");
 
             const targetUser = data.users.find(u => u.code === targetCode);
@@ -992,38 +1103,58 @@ index.html
             if (currentUser.role === "helper") {
               commission = Math.floor((amt * Number(data.config.commissionPct || 0)) / 100);
               payer.coupons += commission;
+              data.totalIssuedCoupons += commission;
             }
-            data.bets = data.bets || [];
             data.bets.unshift({
-              id: receiptId, session: getCurrentSession(), num, amount: amt,
-              targetCode, submittedBy: currentUser.code, commission, time: new Date().toLocaleTimeString()
+              id: receiptId,
+              roundId: data.activeRound,
+              num,
+              amount: amt,
+              targetCode,
+              payerCode: payer.code,
+              submittedBy: currentUser.code,
+              isHelper: currentUser.role === "helper",
+              commission,
+              time: new Date().toLocaleTimeString()
             });
-            data.audit = data.audit || [];
-            data.audit.unshift({ time: new Date().toLocaleTimeString(), user: currentUser.code, action: `${receiptId} Bet ${amt} on ${num} for ${targetCode}` });
+            data.usedTokens.unshift(token);
+            data.usedTokens = data.usedTokens.slice(0, 300);
+            data.audit.unshift({ time: new Date().toLocaleTimeString(), user: currentUser.code, action: `${receiptId} (${data.activeRound}) Bet ${amt} on ${num} for ${targetCode}` });
             tx.set(cloudDocRef, data);
           });
+          isSubmittingBet = false;
           closeModal("pickModal");
-          alert(`✅ တင်ပြီးပါပြီ!\nReceipt ID: ${receiptId}`);
+          alert(`✅ တင်ပြီးပါပြီ!
+Receipt ID: ${receiptId}`);
           return;
         } catch (err) {
+          isSubmittingBet = false;
+          btn.disabled = false;
+          btn.textContent = `ဂဏန်း ${num} အတွက် တင်မည်`;
           return alert(`❌ မအောင်မြင်ပါ: ${err.message}`);
         }
       }
 
-      // Offline Fallback
-      const st = numStats(num);
-      if ((st.totalCoupons + amt) * Number(state.config.multiplier || 80) > Number(state.config.maxPayoutLimit || 5000)) {
-        return alert("Limit ကျော်လွန်သွားပါပြီ!");
+      // Offline Queue Fallback
+      const payer = currentUser.role === "helper" ? currentUser : state.users.find(u => u.code === targetCode);
+      if (!payer || payer.coupons < amt) {
+        isSubmittingBet = false; btn.disabled = false;
+        return alert("Coupon လက်ကျန် မလုံလောက်ပါ။");
       }
-      const targetUser = state.users.find(u => u.code === targetCode);
-      const payer = currentUser.role === "helper" ? currentUser : targetUser;
-      if (payer.coupons < amt) return alert("Coupon လက်ကျန် မလုံလောက်ပါ။");
       payer.coupons -= amt;
-      state.bets.unshift({ id: receiptId, session: getCurrentSession(), num, amount: amt, targetCode, submittedBy: currentUser.code, commission: 0, time: new Date().toLocaleTimeString() });
-      logAudit(currentUser.code, `${receiptId} Bet ${amt} on ${num} (Offline)`);
+      const offlineBet = {
+        id: receiptId, roundId: state.activeRound, num, amount: amt,
+        targetCode, payerCode: payer.code, submittedBy: currentUser.code,
+        isHelper: currentUser.role === "helper", commission: 0, time: new Date().toLocaleTimeString()
+      };
+      offlineQueue.push(offlineBet);
+      localStorage.setItem(QUEUE_KEY, JSON.stringify(offlineQueue));
+      state.bets.unshift(offlineBet);
+      logAudit(currentUser.code, `${receiptId} Offline queued (${num})`);
       saveState();
+      isSubmittingBet = false;
       closeModal("pickModal");
-      alert(`✅ တင်ပြီးပါပြီ! (Receipt: ${receiptId})`);
+      alert(`📡 Offline Queue ထဲ ထည့်ထားပြီးပါပြီ (${receiptId})။ လိုင်းပြန်ကောင်းလျှင် Sync Now နှိပ်ပါ။`);
     }
 
     function voidBet(id) {
@@ -1031,12 +1162,12 @@ index.html
       const idx = state.bets.findIndex(b => b.id === id);
       if (idx === -1) return;
       const bet = state.bets[idx];
-      const u = state.users.find(x => x.code === bet.targetCode);
-      if (u) u.coupons += bet.amount;
+      const u = state.users.find(x => x.code === (bet.payerCode || bet.targetCode));
+      if (u) u.coupons += bet.amount - Number(bet.commission || 0);
       state.bets.splice(idx, 1);
-      logAudit(currentUser.code, `VOID ${id} (+${bet.amount} refunded to ${bet.targetCode})`);
+      logAudit(currentUser.code, `VOID ${id} (+${bet.amount} refunded)`);
       saveState();
-      openPickModal(activeNum);
+      if (activeNum) openPickModal(activeNum);
     }
 
     function openTopupModal() { openModal("topupModal"); }
@@ -1051,11 +1182,111 @@ index.html
       document.getElementById("cfgPerPick").value = state.config.perPickMax || 50;
       document.getElementById("cfgSessionCap").value = state.config.sessionCap || 200;
       document.getElementById("cfgComm").value = state.config.commissionPct;
+      document.getElementById("cfgIdleMin").value = state.config.adminIdleMinutes ?? 15;
       document.getElementById("cfgOverride").value = state.config.override;
+      document.getElementById("cfgShowWinners").checked = state.config.showWinnerNames !== false;
+      document.getElementById("cfgAutoClearImg").checked = !!state.config.autoClearApprovedImages;
       openModal("configModal");
     }
-    function openDrawModal() { openModal("drawModal"); }
+    function openDrawModal() {
+      document.getElementById("cfgWinNum").value = "";
+      document.getElementById("drawPreviewBox").innerHTML = "ဂဏန်း ၂ လုံး ရိုက်ထည့်ပါက ပေါက်မည့်ဦးရေနှင့် ဆုပေးရမည့် Coupon ကို ကြိုတွက်ပြပါမည်။";
+      openModal("drawModal");
+    }
     function openAddEmpModal() { openModal("addEmpModal"); }
+    function openBulkImportModal() { openModal("bulkImportModal"); }
+
+    function updateDrawPreview() {
+      const raw = document.getElementById("cfgWinNum").value.trim();
+      const box = document.getElementById("drawPreviewBox");
+      if (!/^\d{2}$/.test(raw)) {
+        box.innerHTML = "ဂဏန်း ၂ လုံး (00–99) ရိုက်ထည့်ပါ။";
+        return;
+      }
+      const hits = activeRoundBets().filter(b => b.num === raw);
+      const totalPrize = hits.reduce((s, h) => s + h.amount * Number(state.config.multiplier || 80), 0);
+      const winnerCodes = [...new Set(hits.map(h => h.targetCode))];
+      box.innerHTML = `
+        <div style="color:var(--gold); font-weight:800;">🔍 Pre-Draw Preview (${state.activeRound} — ဂဏန်း ${raw})</div>
+        <div>ပေါက်မည့် ဝန်ထမ်း: <b>${winnerCodes.length} ဦး</b> ${winnerCodes.length ? `(${winnerCodes.join(", ")})` : "(မရှိပါ)"}</div>
+        <div>စုစုပေါင်း ပေးရမည့် ဆု Coupon: <b style="color:#34d399;">${totalPrize.toLocaleString()}</b></div>
+      `;
+    }
+
+    function drawWinner() {
+      const num = document.getElementById("cfgWinNum").value.trim().padStart(2, "0");
+      if (!/^\d{2}$/.test(num)) return alert("00–99 ဂဏန်း ထည့်ပါ။");
+
+      const currentBets = activeRoundBets();
+      const hits = currentBets.filter(b => b.num === num);
+      const mult = Number(state.config.multiplier || 80);
+      const totalPrize = hits.reduce((s, h) => s + h.amount * mult, 0);
+      if (!confirm(`${state.activeRound} အတွက် ပေါက်ဂဏန်း "${num}" (ပေါက်သူ ${[...new Set(hits.map(h => h.targetCode))].length} ဦး / ဆု ${totalPrize.toLocaleString()}) ကြေညာပြီး Round အသစ် စမည်မှာ သေချာပါသလား?`)) return;
+
+      // Save undo backup
+      localStorage.setItem("mm_last_draw_backup", JSON.stringify(state));
+
+      const winnersMap = {};
+      hits.forEach(w => {
+        const prize = w.amount * mult;
+        const u = state.users.find(x => x.code === w.targetCode);
+        if (u) u.coupons += prize;
+        winnersMap[w.targetCode] = (winnersMap[w.targetCode] || 0) + prize;
+      });
+      state.totalIssuedCoupons += totalPrize;
+
+      const drawId = `DRW-${Date.now()}`;
+      const drawRecord = {
+        drawId,
+        roundId: state.activeRound,
+        winningNumber: num,
+        time: new Date().toLocaleString(),
+        hitCount: hits.length,
+        winnerCount: Object.keys(winnersMap).length,
+        totalPrize,
+        winnersMap
+      };
+
+      state.drawHistory.unshift(drawRecord);
+      state.lastDrawSummary = drawRecord;
+      state.config.winningNumber = num;
+      lastDrawAnnouncedId = drawId;
+
+      // Advance activeRound so 00-99 Grid immediately resets to 0!
+      state.roundSeq = Number(state.roundSeq || 1) + 1;
+      state.activeRound = makeRoundId(state.roundSeq);
+
+      logAudit(currentUser.code, `DRAW ${drawRecord.roundId} -> ${num} (${drawRecord.winnerCount} winners, +${totalPrize}). Started ${state.activeRound}`);
+      saveState();
+      closeModal("drawModal");
+      showResultFromSummary(drawRecord);
+    }
+
+    function showResultFromSummary(sum) {
+      if (!currentUser || !sum) return;
+      const myPrize = Number((sum.winnersMap && sum.winnersMap[currentUser.code]) || 0);
+      const won = myPrize > 0;
+      document.getElementById("resIcon").textContent = won ? "🎊🏆" : "📢";
+      document.getElementById("resTitle").textContent = won
+        ? `ကံထူးပါပြီ! (${sum.roundId} — ${sum.winningNumber})`
+        : `${sum.roundId} ပေါက်ဂဏန်း: ${sum.winningNumber}`;
+      document.getElementById("resBody").textContent = won
+        ? `ဂဏန်း ${sum.winningNumber} ပေါက်သဖြင့် ${myPrize.toLocaleString()} Coupon ဆုရရှိပါသည်။ Grid ကို ပွဲအသစ် (${state.activeRound}) အတွက် သန့်ရှင်းပေးပြီးပါပြီ။`
+        : `ယခုပွဲ ကံမထူးသော်လည်း ပွဲအသစ် (${state.activeRound}) အတွက် ပြန်လည်ကံစမ်းနိုင်ပါပြီ။`;
+      openModal("resultModal");
+    }
+
+    function undoLastDraw() {
+      const raw = localStorage.getItem("mm_last_draw_backup");
+      if (!raw) return alert("Undo လုပ်ရန် မကြာသေးမီက Draw မှတ်တမ်း မရှိပါ။");
+      if (!confirm("နောက်ဆုံး ပေါက်ဂဏန်းကြေညာမှုကို ပြန်ဖျက်ပြီး မူလ Round & Coupon အတိုင်း ပြန်ထားမည်လား?")) return;
+      state = normalizeState(JSON.parse(raw));
+      lastDrawAnnouncedId = state.lastDrawSummary?.drawId || "";
+      logAudit(currentUser.code, "UNDO last draw");
+      saveState();
+      localStorage.removeItem("mm_last_draw_backup");
+      alert("✅ နောက်ဆုံး Draw ကို ပြန်ဖျက်ပြီးပါပြီ။");
+    }
 
     function compressImageDataUrl(file, maxW = 560, quality = 0.6) {
       return new Promise((resolve, reject) => {
@@ -1088,18 +1319,24 @@ index.html
       const dup = state.topups.some(t => t.reqCode.toLowerCase() === code.toLowerCase());
       if (dup && !confirm(`သတိ: Request Code "${code}" ကို အရင်က သုံးဖူးပါသည်။ ဆက်တင်မည်လား?`)) return;
 
-      const compressed = await compressImageDataUrl(file);
-      state.topups.unshift({
-        id: "TOP-" + Date.now().toString().slice(-5),
-        userCode: currentUser.code, qty, reqCode: code, note, image: compressed, status: "PENDING"
-      });
-      logAudit(currentUser.code, `Requested ${qty} coupons (${code})`);
-      saveState();
-      document.getElementById("topupCode").value = "";
-      document.getElementById("topupNote").value = "";
-      document.getElementById("topupFile").value = "";
-      closeModal("topupModal");
-      alert("✅ တောင်းခံစာ ပို့ပြီးပါပြီ။");
+      const btn = document.getElementById("topupSubmitBtn");
+      btn.disabled = true; btn.textContent = "ပို့နေပါသည်...";
+      try {
+        const compressed = await compressImageDataUrl(file);
+        state.topups.unshift({
+          id: "TOP-" + Date.now().toString().slice(-5),
+          userCode: currentUser.code, qty, reqCode: code, note, image: compressed, status: "PENDING"
+        });
+        logAudit(currentUser.code, `Requested ${qty} coupons (${code})`);
+        await saveState();
+        document.getElementById("topupCode").value = "";
+        document.getElementById("topupNote").value = "";
+        document.getElementById("topupFile").value = "";
+        closeModal("topupModal");
+        alert("✅ တောင်းခံစာ ပို့ပြီးပါပြီ။");
+      } finally {
+        btn.disabled = false; btn.textContent = "တောင်းခံစာ ပို့မည်";
+      }
     }
 
     function approveTopup(id, approve) {
@@ -1108,14 +1345,18 @@ index.html
       item.status = approve ? "APPROVED" : "REJECTED";
       if (approve) {
         const u = state.users.find(x => x.code === item.userCode);
-        if (u) u.coupons += item.qty;
+        if (u) {
+          u.coupons += item.qty;
+          state.totalIssuedCoupons += item.qty;
+        }
       }
+      if (state.config.autoClearApprovedImages) item.image = "";
       logAudit(currentUser.code, `${item.status} ${item.id} (${item.userCode} +${item.qty})`);
       saveState();
     }
 
     function clearApprovedImages() {
-      if (!confirm("Approve/Reject ပြီးသား ပုံဟောင်းများကို ဖျက်၍ Storage လျှော့ချမည်လား?")) return;
+      if (!confirm("Approve/Reject ပြီးသား ပုံဟောင်းများကို ဖျက်၍ Firestore Size လျှော့ချမည်လား?")) return;
       let count = 0;
       state.topups.forEach(t => {
         if (t.status !== "PENDING" && t.image) { t.image = ""; count++; }
@@ -1143,9 +1384,13 @@ index.html
       state.config.perPickMax = Number(document.getElementById("cfgPerPick").value || 50);
       state.config.sessionCap = Number(document.getElementById("cfgSessionCap").value || 200);
       state.config.commissionPct = Number(document.getElementById("cfgComm").value || 5);
+      state.config.adminIdleMinutes = Number(document.getElementById("cfgIdleMin").value ?? 15);
       state.config.override = document.getElementById("cfgOverride").value;
-      logAudit(currentUser.code, "Updated config");
+      state.config.showWinnerNames = document.getElementById("cfgShowWinners").checked;
+      state.config.autoClearApprovedImages = document.getElementById("cfgAutoClearImg").checked;
+      logAudit(currentUser.code, "Updated config & privacy settings");
       saveState();
+      resetIdleTimer();
       closeModal("configModal");
     }
 
@@ -1153,34 +1398,6 @@ index.html
       state.config.override = state.config.override === "FORCE_LOCK" ? "AUTO" : "FORCE_LOCK";
       logAudit(currentUser.code, `Emergency set override=${state.config.override}`);
       saveState();
-    }
-
-    function drawWinner() {
-      const num = document.getElementById("cfgWinNum").value.trim().padStart(2, "0");
-      if (!/^\d{2}$/.test(num)) return alert("00–99 ဂဏန်း ထည့်ပါ။");
-      localStorage.setItem("mm_last_draw_backup", JSON.stringify(state));
-      state.config.winningNumber = num;
-      lastWinningAnnounced = num;
-      const winners = state.bets.filter(b => b.num === num);
-      winners.forEach(w => {
-        const u = state.users.find(x => x.code === w.targetCode);
-        if (u) u.coupons += w.amount * state.config.multiplier;
-      });
-      logAudit(currentUser.code, `DRAW ${num} (${winners.length} hits)`);
-      saveState();
-      closeModal("drawModal");
-      const myHits = winners.filter(w => w.targetCode === currentUser.code);
-      openResultModal(myHits.length > 0, num, myHits);
-    }
-
-    function openResultModal(won, num = state.config.winningNumber || "27", hits = []) {
-      const prize = hits.reduce((s, h) => s + h.amount * state.config.multiplier, 0);
-      document.getElementById("resIcon").textContent = won ? "🎊🏆" : "🌧️💔";
-      document.getElementById("resTitle").textContent = won ? `ကံထူးပါပြီ! (${num})` : `ဒီတစ်ကြိမ် ကံမထူးပါ (${num})`;
-      document.getElementById("resBody").textContent = won
-        ? `ဂဏန်း ${num} ပေါက်သဖြင့် ${prize.toLocaleString()} Coupon ဆုရရှိပါသည်။`
-        : `နောက်တစ်ကြိမ် ထပ်မံကံစမ်းကြည့်ပါ။`;
-      openModal("resultModal");
     }
 
     function openImageModal(reqCode, qty, userCode, dataUrl) {
@@ -1199,9 +1416,30 @@ index.html
       if (!code || !name) return alert("Code နှင့် အမည် ထည့်ပါ။");
       if (state.users.some(u => u.code === code)) return alert("ဤ Code ရှိပြီးသား ဖြစ်ပါသည်။");
       state.users.push({ code, name, pass, role, coupons, status: "ACTIVE" });
-      logAudit(currentUser.code, `Added employee ${code}`);
+      state.totalIssuedCoupons += coupons;
+      logAudit(currentUser.code, `Added employee ${code} (+${coupons})`);
       saveState();
       closeModal("addEmpModal");
+    }
+
+    function runBulkImport() {
+      const lines = document.getElementById("bulkCsvText").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return alert("CSV စာကြောင်းများ ထည့်ပါ။");
+      let added = 0, skipped = 0;
+      for (const line of lines) {
+        const parts = line.split(",").map(s => s.trim());
+        const [code, name, pass = "1234", roleRaw = "employee", couponRaw = "25"] = parts;
+        if (!code || !name || state.users.some(u => u.code === code)) { skipped++; continue; }
+        const role = roleRaw === "helper" ? "helper" : "employee";
+        const coupons = Number(couponRaw || 0);
+        state.users.push({ code, name, pass, role, coupons, status: "ACTIVE" });
+        state.totalIssuedCoupons += coupons;
+        added++;
+      }
+      logAudit(currentUser.code, `Bulk imported ${added} users (${skipped} skipped)`);
+      saveState();
+      closeModal("bulkImportModal");
+      alert(`✅ ဝန်ထမ်း ${added} ဦး ထည့်ပြီးပါပြီ (ကျော်လိုက်သည်: ${skipped})။`);
     }
 
     function toggleEmpStatus(code) {
@@ -1220,33 +1458,51 @@ index.html
       saveState();
     }
 
-    function saveSnapshot() {
+    async function saveCloudSnapshot() {
       localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(state));
-      alert("✅ Local Backup Snapshot သိမ်းပြီးပါပြီ။");
+      if (db && cloudReady) {
+        try {
+          const snapRef = doc(db, "office_lucky_draw", "backup_latest");
+          const slim = structuredClone(state);
+          slim.topups = (slim.topups || []).map(t => ({ ...t, image: "" }));
+          await setDoc(snapRef, { ...slim, savedAt: new Date().toISOString() });
+          logAudit(currentUser.code, "Saved Cloud Backup Snapshot");
+          await saveState();
+          return alert("✅ Cloud Backup Snapshot သိမ်းပြီးပါပြီ။");
+        } catch (err) {
+          return alert("Local သိမ်းပြီးသော်လည်း Cloud Backup Error: " + err.message);
+        }
+      }
+      alert("✅ Local Backup Snapshot သိမ်းပြီးပါပြီ (Offline)။");
     }
 
-    function restoreSnapshot() {
+    async function restoreCloudSnapshot() {
+      if (!confirm("နောက်ဆုံး Backup Snapshot အတိုင်း ပြန်တင်မည်လား?")) return;
+      if (db && cloudReady) {
+        try {
+          const snapRef = doc(db, "office_lucky_draw", "backup_latest");
+          const snap = await getDoc(snapRef);
+          if (snap.exists()) {
+            const d = snap.data(); delete d.savedAt;
+            state = normalizeState(d);
+            logAudit(currentUser.code, "Restored Cloud Backup Snapshot");
+            await saveState();
+            return alert("✅ Cloud Backup မှ ပြန်တင်ပြီးပါပြီ။");
+          }
+        } catch (err) { console.warn(err); }
+      }
       const raw = localStorage.getItem(SNAPSHOT_KEY);
       if (!raw) return alert("Backup Snapshot မရှိသေးပါ။");
-      if (!confirm("နောက်ဆုံး Snapshot အတိုင်း ပြန်တင်မည်လား?")) return;
-      state = JSON.parse(raw);
-      logAudit(currentUser.code, "Restored backup snapshot");
-      saveState();
-    }
-
-    function resetAllTestData() {
-      if (!confirm("စမ်းသပ်ထားသော Bets အားလုံးကို ရှင်းထုတ်မည်လား? (Backup Snapshot အရင်သိမ်းထားပါ)")) return;
-      state.bets = [];
-      state.config.winningNumber = "";
-      lastWinningAnnounced = "";
-      logAudit(currentUser.code, "Reset bets");
+      state = normalizeState(JSON.parse(raw));
+      logAudit(currentUser.code, "Restored Local Backup Snapshot");
       saveState();
     }
 
     function exportCsv(type) {
       let rows = [];
       if (type === "bets") {
-        rows = [["Receipt","Session","Number","Amount","Target","SubmittedBy","Time"], ...state.bets.map(b => [b.id||"", b.session, b.num, b.amount, b.targetCode, b.submittedBy, b.time||""])];
+        rows = [["Receipt","Round","Number","Amount","Target","SubmittedBy","Helper","Commission","Time"],
+          ...state.bets.map(b => [b.id||"", b.roundId||"", b.num, b.amount, b.targetCode, b.submittedBy, b.isHelper?"YES":"NO", b.commission||0, b.time||""])];
       } else if (type === "topups") {
         rows = [["ID","User","Qty","ReqCode","Status"], ...state.topups.map(t => [t.id, t.userCode, t.qty, t.reqCode, t.status])];
       } else if (type === "balances") {
@@ -1258,19 +1514,39 @@ index.html
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `lucky-draw-${type}.csv`;
+      a.download = `lucky-draw-${state.activeRound}-${type}.csv`;
       a.click();
     }
 
+    // STRICT ROLE-BASED PERSONAL HISTORY
     function renderHistory() {
-      const sf = document.getElementById("histSessionFilter").value;
+      const rf = document.getElementById("histRoundFilter").value;
       const myBets = state.bets.filter(b =>
         (b.targetCode === currentUser.code || b.submittedBy === currentUser.code) &&
-        (sf === "ALL" || b.session.includes(sf))
+        (rf === "ALL" || b.roundId === state.activeRound)
       );
+      const totalBet = myBets.reduce((s, b) => s + b.amount, 0);
+      const myWins = state.drawHistory.reduce((s, d) => {
+        if (rf !== "ALL" && d.roundId !== state.activeRound) return s;
+        return s + Number((d.winnersMap && d.winnersMap[currentUser.code]) || 0);
+      }, 0);
+      const net = myWins - totalBet;
+
+      document.getElementById("myRoundSummary").innerHTML = `
+        <div class="stat"><div class="k">${rf === "ALL" ? "စုစုပေါင်း Bet" : "ယခု Round Bet"}</div><div class="v">${totalBet.toLocaleString()}</div></div>
+        <div class="stat"><div class="k">${rf === "ALL" ? "စုစုပေါင်း ဆုရ" : "ယခု Round ဆုရ"}</div><div class="v pos">${myWins.toLocaleString()}</div></div>
+        <div class="stat"><div class="k">Net (အမြတ်/အရှုံး)</div><div class="v ${net >= 0 ? "pos" : "neg"}">${net >= 0 ? "+" : ""}${net.toLocaleString()}</div></div>
+      `;
+
       document.getElementById("myBetRows").innerHTML = myBets
-        .map(b => `<tr><td>${b.id||"-"}</td><td>${b.session}</td><td><b>${b.num}</b></td><td>${b.amount}</td><td>${b.submittedBy}</td></tr>`)
-        .join("") || `<tr><td colspan="5">မှတ်တမ်း မရှိပါ</td></tr>`;
+        .map(b => `<tr>
+          <td>${b.id||"-"}</td>
+          <td>${b.roundId||"-"}</td>
+          <td><b>${b.num}</b></td>
+          <td>${b.amount}</td>
+          <td>${b.submittedBy} ${b.isHelper ? '<span class="tag tag-helper">Helper</span>' : ''}</td>
+          <td>${b.time||"-"}</td>
+        </tr>`).join("") || `<tr><td colspan="6">မှတ်တမ်း မရှိပါ</td></tr>`;
 
       document.getElementById("myTopupRows").innerHTML = state.topups
         .filter(t => t.userCode === currentUser.code)
@@ -1278,9 +1554,36 @@ index.html
         .join("") || `<tr><td colspan="4">မှတ်တမ်း မရှိပါ</td></tr>`;
     }
 
+    // PUBLIC WINNER HISTORY (Respects showWinnerNames privacy toggle)
+    function renderWinnerHistory() {
+      const showNames = state.config.showWinnerNames !== false || currentUser.role === "admin";
+      document.getElementById("winnerPrivacyNote").textContent = state.config.showWinnerNames !== false
+        ? "ℹ️ ကံထူးရှင် အမည်/Code ဖော်ပြခွင့်: ဖွင့်ထားသည် (Admin Config မှ ပြောင်းလဲနိုင်သည်)"
+        : "🔒 Privacy Mode: ပေါက်ဂဏန်းနှင့် မိမိရလဒ်ကိုသာ ပြသထားပါသည် (အခြားဝန်ထမ်းများ၏ အချက်အလက်ကို ဖုံးအုပ်ထားသည်)";
+
+      document.getElementById("winnerHistoryRows").innerHTML = state.drawHistory.map(d => {
+        const myPrize = Number((d.winnersMap && d.winnersMap[currentUser.code]) || 0);
+        const wNames = Object.keys(d.winnersMap || {});
+        const winnerCol = showNames
+          ? (wNames.length ? `${wNames.length} ဦး (${wNames.join(", ")})` : "မရှိပါ")
+          : `${d.winnerCount || wNames.length} ဦး`;
+        const myCol = myPrize > 0
+          ? `<span class="tag tag-win">+${myPrize.toLocaleString()}</span>`
+          : `<span class="tag tag-lose">-</span>`;
+        return `<tr>
+          <td>${d.roundId}</td>
+          <td><b style="color:var(--gold); font-size:1rem;">${d.winningNumber}</b></td>
+          <td>${d.time}</td>
+          <td>${winnerCol}</td>
+          <td>${myCol}</td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="5">ပေါက်ဂဏန်း မှတ်တမ်း မရှိသေးပါ</td></tr>`;
+    }
+
     function renderAdminTables() {
       if (!currentUser || currentUser.role !== "admin") return;
-      const totalBetCoupons = state.bets.reduce((s, b) => s + b.amount, 0);
+      const curBets = activeRoundBets();
+      const totalBetCoupons = curBets.reduce((s, b) => s + b.amount, 0);
       const pendingCount = state.topups.filter(t => t.status === "PENDING").length;
       const pendingQty = state.topups.filter(t => t.status === "PENDING").reduce((s, t) => s + t.qty, 0);
       let maxPayout = 0, maxNum = "--";
@@ -1290,13 +1593,32 @@ index.html
         if (st.estPayout > maxPayout) { maxPayout = st.estPayout; maxNum = n; }
       }
       document.getElementById("adminExposureStats").innerHTML = `
-        <div class="stat"><div class="k">စုစုပေါင်း Bet Coupon</div><div class="v">${totalBetCoupons.toLocaleString()}</div></div>
+        <div class="stat"><div class="k">${state.activeRound} Bet</div><div class="v">${totalBetCoupons.toLocaleString()}</div></div>
         <div class="stat"><div class="k">Pending Top-up</div><div class="v">${pendingCount} (${pendingQty})</div></div>
         <div class="stat"><div class="k">အမြင့်ဆုံး ဂဏန်း</div><div class="v">${maxNum}</div></div>
         <div class="stat"><div class="k">Max Est. Payout</div><div class="v">${maxPayout.toLocaleString()}</div></div>
       `;
+
+      // Settlement / Coupon Reconciliation Check
+      const totalBalances = state.users.reduce((s, u) => s + Number(u.coupons || 0), 0);
+      const totalActiveBets = curBets.reduce((s, b) => s + Number(b.amount || 0), 0);
+      document.getElementById("reconcileBox").innerHTML =
+        `<b>🧮 Reconciliation:</b> စုစုပေါင်း လက်ကျန် Coupon: <b>${totalBalances.toLocaleString()}</b> • လက်ရှိ Round Bet: <b>${totalActiveBets.toLocaleString()}</b> • ထုတ်ပေးထားသော Draw အကြိမ်: <b>${state.drawHistory.length}</b>`;
+
       document.getElementById("freezeBtn").textContent = state.config.override === "FORCE_LOCK" ? "▶️ Resume Session" : "🛑 Emergency Freeze";
 
+      // Late Sync Queue
+      const lWrap = document.getElementById("lateSyncWrap");
+      lWrap.classList.toggle("hidden", state.lateSyncQueue.length === 0);
+      document.getElementById("lateSyncRows").innerHTML = state.lateSyncQueue.map(x => `<tr>
+        <td>${x.id}</td><td>${x.roundId}</td><td>${x.targetCode}</td><td><b>${x.num}</b></td><td>${x.amount}</td>
+        <td style="white-space:nowrap;">
+          <button class="btn-emerald btn-sm" onclick="handleLateSyncAction('${x.id}', true)">Approve</button>
+          <button class="btn-crimson btn-sm" onclick="handleLateSyncAction('${x.id}', false)">Refund</button>
+        </td>
+      </tr>`).join("");
+
+      // Pending Top-ups
       document.getElementById("adminTopupRows").innerHTML = state.topups
         .filter(t => t.status === "PENDING")
         .map(t => `<tr>
@@ -1308,6 +1630,28 @@ index.html
           </td>
         </tr>`).join("") || `<tr><td colspan="6">Pending မရှိပါ</td></tr>`;
 
+      // Admin All Bets History
+      const bf = document.getElementById("adminBetFilter")?.value || "ALL";
+      const bs = (document.getElementById("adminBetSearch")?.value || "").toLowerCase();
+      document.getElementById("adminAllBetRows").innerHTML = state.bets
+        .filter(b => {
+          if (bf === "ACTIVE" && b.roundId !== state.activeRound) return false;
+          if (bf === "HELPER" && !b.isHelper) return false;
+          if (bs && !`${b.id} ${b.targetCode} ${b.num} ${b.submittedBy}`.toLowerCase().includes(bs)) return false;
+          return true;
+        })
+        .slice(0, 150)
+        .map(b => `<tr>
+          <td>${b.id||"-"}</td>
+          <td>${b.roundId||"-"}</td>
+          <td>${b.targetCode}</td>
+          <td><b>${b.num}</b></td>
+          <td>${b.amount}</td>
+          <td>${b.submittedBy} ${b.isHelper ? `<span class="tag tag-helper">Comm ${b.commission||0}</span>` : ""}</td>
+          <td><button class="btn-crimson btn-sm" onclick="voidBet('${b.id}')">Void</button></td>
+        </tr>`).join("") || `<tr><td colspan="7">မှတ်တမ်း မရှိပါ</td></tr>`;
+
+      // Employees
       document.getElementById("adminEmpRows").innerHTML = state.users
         .map(u => `<tr>
           <td>${u.code}</td><td>${u.name}</td><td>${u.role}</td><td>${u.coupons.toLocaleString()}</td>
@@ -1318,6 +1662,7 @@ index.html
           </td>
         </tr>`).join("");
 
+      // Audit Log
       const q = (document.getElementById("auditSearch")?.value || "").toLowerCase();
       document.getElementById("auditRows").innerHTML = state.audit
         .filter(a => !q || a.user.toLowerCase().includes(q) || a.action.toLowerCase().includes(q))
@@ -1326,10 +1671,12 @@ index.html
     }
 
     function renderAll() {
+      document.getElementById("roundPill").textContent = state.activeRound;
+      document.getElementById("sessionInfo").textContent = `Round: ${state.activeRound} • မနက် 12:00 PM (11:30 ပိတ်) • ညနေ 4:30 PM (4:00 ပိတ်)`;
       document.getElementById("countdownPill").textContent = getCountdownText();
       const open = isSessionOpen();
       const sPill = document.getElementById("sessionPill");
-      sPill.textContent = open ? `${getCurrentSession().split(" ")[0]} • OPEN` : "LOCKED";
+      sPill.textContent = open ? "OPEN" : "LOCKED";
       sPill.className = `pill ${open ? "open" : "locked"}`;
 
       if (!currentUser) return;
@@ -1351,32 +1698,28 @@ index.html
       const banner = document.getElementById("alarmBanner");
       if (alarms.length && currentUser.role === "admin") {
         banner.style.display = "block";
-        banner.textContent = `🚨 ALARM: Limit ပြည့်/ကျော်၍ ပိတ်ထားသော ဂဏန်းများ — ${alarms.join(", ")}`;
+        banner.textContent = `🚨 ALARM (${state.activeRound}): Limit ပြည့်/ကျော်၍ ပိတ်ထားသော ဂဏန်းများ — ${alarms.join(", ")}`;
       } else {
         banner.style.display = "none";
       }
 
       renderGrid();
       renderHistory();
+      renderWinnerHistory();
       renderAdminTables();
-      renderWinnerSummary();
       updateOfflineBanner();
       checkPwaBanner();
-
-      const ranked = [...state.users].filter(u => u.role !== "admin").sort((a, b) => b.coupons - a.coupons);
-      document.getElementById("leaderboardRows").innerHTML = ranked
-        .map((u, idx) => `<tr><td>#${idx + 1}</td><td>${u.code}</td><td>${u.name}</td><td>${u.status||"ACTIVE"}</td><td>${u.coupons.toLocaleString()}</td><td>${state.bets.filter(b => b.targetCode === u.code).length}</td></tr>`)
-        .join("");
     }
 
     Object.assign(window, {
       handleLogin, logout, switchView, setGridFilter,
       openPickModal, addQuickAmt, submitPredictionFromModal, voidBet,
-      openTopupModal, openProfileModal, openConfigModal, openDrawModal, openAddEmpModal,
+      openTopupModal, openProfileModal, openConfigModal, openDrawModal, openAddEmpModal, openBulkImportModal,
       closeModal, submitTopup, approveTopup, clearApprovedImages, changePassword,
-      saveAdminConfig, emergencyToggle, drawWinner, openResultModal, openImageModal,
-      addEmployee, toggleEmpStatus, resetEmpPass, saveSnapshot, restoreSnapshot,
-      resetAllTestData, exportCsv, renderHistory, renderAdminTables, flushOfflineQueue, dismissPwaBanner, saveCloudSnapshot, restoreCloudSnapshot, undoLastDraw
+      saveAdminConfig, emergencyToggle, updateDrawPreview, drawWinner, undoLastDraw, openImageModal,
+      addEmployee, runBulkImport, toggleEmpStatus, resetEmpPass,
+      saveCloudSnapshot, restoreCloudSnapshot, exportCsv, renderHistory, renderAdminTables,
+      flushOfflineQueue, handleLateSyncAction, dismissPwaBanner
     });
 
     setInterval(() => {
@@ -1387,4 +1730,4 @@ index.html
   </script>
 </body>
 </html>
-Displaying index.html.
+Displaying index-v3.html.
